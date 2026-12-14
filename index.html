@@ -6,329 +6,1007 @@
   <title>Presentations — Kushagra Upadhyay (25CE127)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --active-accent: #256D62;
+      --active-soft: rgba(52, 211, 153, 0.18);
+      --active-text: #6EE7B7;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    :root {
-      --bg: #EFECE5;
-      --surface: #FCFBF8;
-      --surface-soft: #F4F1EA;
-      --border: #DDD7CB;
-      --ink: #1B2628;
-      --body: #435055;
-      --muted: #6C777B;
-      --sage: #256D62;
-      --copper: #B86737;
-      --slate: #3D556E;
-      --cobalt: #2B3BD0;
-    }
-
     html, body {
       min-height: 100%;
-      background:
-        radial-gradient(circle at 14% 16%, rgba(37, 109, 98, 0.08), transparent 42%),
-        radial-gradient(circle at 86% 84%, rgba(184, 103, 55, 0.08), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: var(--sans);
+      color: #F8FAFC;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 68% 54% at 18% 20%, rgba(16, 185, 129, 0.16), transparent 62%),
+        radial-gradient(ellipse 64% 52% at 82% 82%, rgba(79, 70, 229, 0.20), transparent 62%),
+        radial-gradient(circle at 50% 48%, #0E162E 0%, #030612 85%);
     }
 
-    body {
+    .app {
+      position: relative;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 3rem 1.5rem;
+      padding: 28px 20px 28px;
+      overflow: hidden;
     }
 
-    .container {
-      width: 100%;
-      max-width: 920px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    header {
+    /* ================================================================
+       HEADER & DYNAMIC QUICK NAV
+       ================================================================ */
+    .top-bar {
+      position: relative;
+      z-index: 25;
       text-align: center;
-      margin-bottom: 3rem;
-      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      margin-bottom: 6px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sage);
-      background: #E8F2EF;
-      border: 1px solid #C8DFD8;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-
-    .eyebrow .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--copper);
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 5vw, 3.4rem);
+    .top-title {
+      font-size: clamp(30px, 4vw, 42px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      color: var(--ink);
+      color: #F8FAFC;
     }
 
-    .subtitle {
-      margin-top: 0.75rem;
-      color: var(--muted);
-      font-size: 1.05rem;
-      font-weight: 500;
+    .top-sub {
+      font-size: 13.5px;
+      color: rgba(226, 232, 240, 0.74);
+      margin-top: 6px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
-      gap: 1.5rem;
+    .pill-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .p-nav-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .p-nav-btn:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .p-nav-btn.active {
+      background: var(--pill-bg, #256D62);
+      color: #FFFFFF;
+      opacity: 1;
+    }
+
+    .nav-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 2px;
+    }
+
+    /* ================================================================
+       SOLAR STAGE & ORBITS
+       ================================================================ */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: min(1040px, 98vw);
+      height: clamp(460px, 68vh, 590px);
+    }
+
+    .orbit-svg {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2rem;
-      min-width: 0;
-      text-decoration: none;
-      color: inherit;
+    .orbit-track {
+      fill: none;
+      stroke: rgba(186, 230, 253, 0.22);
+      stroke-width: 1.4;
+      stroke-dasharray: 5 6;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .orbit-track.active {
+      stroke-dasharray: none;
+      stroke-width: 2.2;
+    }
+
+    .pointer-line {
+      fill: none;
+      stroke-width: 1.8;
+      stroke-dasharray: 4 4;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -16; }
+    }
+
+    /* ================================================================
+       THE SUN (Name & ID Only)
+       ================================================================ */
+    .sun {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(27, 38, 40, 0.05);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease;
-      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .card:nth-child(1) { animation-delay: 0.1s; }
-    .card:nth-child(2) { animation-delay: 0.2s; }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--accent);
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
-    }
-
-    .card.sage { --accent: var(--sage); --accent-soft: #E9F3F0; --accent-border: #C5DED7; }
-    .card.slate { --accent: var(--cobalt); --accent-soft: #ECEEFB; --accent-border: #CACFF5; }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent);
-      box-shadow: 0 20px 42px rgba(27, 38, 40, 0.10);
-    }
-
-    .card-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.75rem;
-    }
-
-    .card-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 0.3rem 0.7rem;
-      border-radius: 7px;
-      width: fit-content;
-    }
-
-    .card-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--copper);
-      background: #FBF1EA;
-      border: 1px solid #ECCBB5;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .card h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--body);
-      line-height: 1.6;
-      flex: 1;
-    }
-
-    .card-authors {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--surface-soft);
-      border-radius: 8px;
-      padding: 0.55rem 0.8rem;
-      font-weight: 600;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-      margin-top: 0.25rem;
-    }
-
-    .card-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .open-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .arrow {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
-    }
-
-    .card:hover .arrow {
-      border-color: var(--accent);
-      color: #FFFFFF;
-      background: var(--accent);
-      transform: translateX(3px);
-    }
-
-    footer {
-      margin-top: 3rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
       text-align: center;
-      animation: fadeSlideUp 0.65s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      cursor: pointer;
+      user-select: none;
+      background: radial-gradient(circle at 32% 30%, #FFFBEB 0%, #FDE047 28%, #F59E0B 66%, #C2410C 100%);
+      color: #291103;
+      box-shadow:
+        0 0 38px rgba(251, 191, 36, 0.62),
+        0 0 96px rgba(234, 88, 12, 0.36),
+        inset -14px -14px 28px rgba(154, 52, 18, 0.45);
+      transition: transform 0.5s cubic-bezier(.22,1,.36,1), opacity 0.45s ease;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .sun.receded {
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0.66;
     }
 
-    @media (max-width: 640px) {
-      body { padding: 2rem 1rem; overflow-x: hidden; }
-      header { margin-bottom: 2rem; }
-      .grid { grid-template-columns: minmax(0, 1fr); }
-      .card { padding: 1.35rem; }
+    .sun-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sun-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .sun-id {
+      margin-top: 7px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(67, 20, 7, 0.16);
+      color: #3A1506;
+    }
+
+    /* ================================================================
+       ORBITING PLANETS (Generated per presentation)
+       ================================================================ */
+    .planet {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: left, top, transform;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .planet-visual {
+      position: relative;
+      width: var(--planet-box, 102px);
+      height: var(--planet-box, 102px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .planet-globe {
+      position: relative;
+      width: var(--planet-size, 92px);
+      height: var(--planet-size, 92px);
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 2;
+      background: var(--planet-grad);
+      box-shadow: 0 14px 32px var(--planet-glow);
+      transition: filter 0.25s ease;
+    }
+
+    .planet-texture {
+      position: absolute;
+      inset: 0;
+      animation: cloudDrift 20s linear infinite;
+    }
+
+    .planet-texture--swirl {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M-10 34 Q25 18 52 38 T115 28' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 74 Q48 56 82 76 T130 66' stroke='%23FFFFFF' stroke-opacity='0.20' stroke-width='12' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='48' r='14' fill='%23FFFFFF' fill-opacity='0.12'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    .planet-texture--bands {
+      inset: -10%;
+      background: repeating-linear-gradient(
+        -18deg,
+        rgba(255, 255, 255, 0.16) 0,
+        rgba(255, 255, 255, 0.16) 6px,
+        transparent 6px,
+        transparent 16px,
+        rgba(255, 255, 255, 0.08) 16px,
+        rgba(255, 255, 255, 0.08) 22px
+      );
+    }
+
+    @keyframes cloudDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 120px 0; }
+    }
+
+    .planet-lit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 84% 50%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(4, 8, 18, 0.56) 80%);
+      pointer-events: none;
+    }
+
+    .ring-svg {
+      position: absolute;
+      width: calc(var(--planet-size, 92px) * 1.72);
+      height: calc(var(--planet-size, 92px) * 0.88);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .ring-back  { z-index: 1; }
+    .ring-front { z-index: 3; }
+
+    .planet-tag {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(11, 16, 32, 0.78);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .planet-tag code {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--tag-soft);
+      color: var(--tag-color);
+    }
+
+    .planet:hover .planet-globe { filter: brightness(1.1); }
+    .planet:hover .planet-tag   { transform: translateY(2px); }
+    .planet.is-dimmed { opacity: 0.34; filter: blur(0.6px); }
+
+    /* ================================================================
+       FOREGROUND DOSSIER CARD
+       ================================================================ */
+    .dossier {
+      position: absolute;
+      z-index: 30;
+      right: 16px;
+      top: 50%;
+      width: min(390px, 90vw);
+      border-radius: 20px;
+      padding: 24px 26px;
+      background: rgba(11, 16, 30, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-44%) scale(0.94);
+      transition: opacity 0.34s ease, transform 0.38s cubic-bezier(.22,1,.36,1);
+    }
+
+    .dossier.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dossier-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--active-soft);
+      color: var(--active-text);
+    }
+
+    .dossier-close {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #E2E8F0;
+      font-family: var(--mono);
+      font-size: 10px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+
+    .dossier-close:hover { opacity: 1; }
+
+    .dossier-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .dossier-desc {
+      font-size: 13px;
+      line-height: 1.58;
+      color: rgba(241, 245, 249, 0.85);
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(148, 163, 184, 0.13);
+      font-size: 11.5px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+
+    .dossier-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dossier-slides {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.78);
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--active-accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+    }
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    .page-footer {
+      position: relative;
+      z-index: 15;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(203, 213, 225, 0.65);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 780px) {
+      .stage { height: 530px; }
+      .sun { width: 118px; height: 118px; }
+      .sun-name { font-size: 12px; }
+      .sun-id { font-size: 9.5px; }
+      .planet-visual { width: 72px; height: 72px; }
+      .planet-globe { width: 68px; height: 68px; }
+      .ring-svg { width: 112px; height: 56px; }
+      .dossier {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 6px;
+        width: min(380px, 94vw);
+        padding: 16px 18px;
+        transform: translate(-50%, 10px) scale(0.95);
+      }
+      .dossier.open {
+        transform: translate(-50%, 0) scale(1);
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="eyebrow"><span class="dot"></span> Kushagra Upadhyay &middot; 25CE127</div>
-      <h1>Presentations</h1>
-      <p class="subtitle">Select a presentation below to open the slide deck.</p>
+
+  <div class="app">
+    <canvas id="starCanvas"></canvas>
+
+    <header class="top-bar">
+      <h1 class="top-title">Presentations</h1>
+      <p class="top-sub">Click a planet to swing it forward along its orbit and open the deck.</p>
+      <nav class="pill-nav" id="pillNav" aria-label="Presentation orbits"></nav>
     </header>
 
-    <main class="grid">
-      <a class="card sage" href="ai-in-ce/index.html">
-        <div class="card-top">
-          <span class="card-tag">AIUE201 &middot; Computer Engineering</span>
-          <span class="card-badge">Latest</span>
-        </div>
-        <h2>AI in Computer Engineering</h2>
-        <p>How Artificial Intelligence accelerates VLSI chip floorplanning, compiler optimization, and automated software repair—featuring AlphaChip and Meta SapFix case studies.</p>
-        <div class="card-authors">Team: 25CE127 Kushagra &middot; 25CE101 Moksh &middot; 25CE007 Dev</div>
-        <div class="card-footer">
-          <span class="card-meta">AIUE201 &middot; 10 slides</span>
-          <span class="open-cta">
-            Open Deck
-            <span class="arrow">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 7h10M8 3l4 4-4 4"/>
-              </svg>
-            </span>
-          </span>
-        </div>
-      </a>
+    <main class="stage" id="stage">
+      <svg class="orbit-svg" id="orbitSvg"></svg>
 
-      <a class="card slate" href="psychic-failure/index.html">
-        <div class="card-top">
-          <span class="card-tag">HSUV201 &middot; CSPIT</span>
+      <!-- THE SUN (Name & ID) -->
+      <div class="sun" id="sun" title="Click to return all planets to orbit">
+        <div class="sun-content">
+          <span class="sun-name">Kushagra<br/>Upadhyay</span>
+          <span class="sun-id">25CE127</span>
         </div>
-        <h2>Psychic Failure</h2>
-        <p>When pressure, attention, or emotion gets in the way of what we know we can do—covering meaning, causes, real-world examples, and practical prevention strategies.</p>
-        <div class="card-authors">25CE127 Kushagra Upadhyay &middot; Prof. Mayuri Popat</div>
-        <div class="card-footer">
-          <span class="card-meta">HSUV201 &middot; 8 slides</span>
-          <span class="open-cta">
-            Open Deck
-            <span class="arrow">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 7h10M8 3l4 4-4 4"/>
-              </svg>
-            </span>
-          </span>
+      </div>
+
+      <!-- Dynamic Planets Layer -->
+      <div id="planetsLayer"></div>
+
+      <!-- Foreground Dossier Card -->
+      <aside class="dossier" id="dossier" aria-live="polite">
+        <div class="dossier-top">
+          <span class="dossier-badge" id="dBadge"></span>
+          <button class="dossier-close" id="dClose" type="button">Back to Orbit &times;</button>
         </div>
-      </a>
+        <h2 class="dossier-title" id="dTitle"></h2>
+        <p class="dossier-desc" id="dDesc"></p>
+        <div class="dossier-meta" id="dMeta"></div>
+        <div class="dossier-foot">
+          <span class="dossier-slides" id="dSlides"></span>
+          <a class="launch-btn" id="launchBtn" href="#">Open Slide Deck &rarr;</a>
+        </div>
+      </aside>
     </main>
 
-    <footer>
-      Computer Engineering &middot; CSPIT (CHARUSAT) &middot; 2 Presentations
-    </footer>
+    <footer class="page-footer" id="pageFooter"></footer>
   </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ADDING A NEW PRESENTATION:
+     * Simply append a new object to PRESENTATIONS below with its folder/page
+     * `href`. Every entry automatically gets its own separate concentric orbit,
+     * planet appearance, navigation pill, and info card.
+     * =========================================================================
+     */
+    const PRESENTATIONS = [
+      {
+        code: "AIUE201",
+        category: "AIUE201 • Computer Engineering",
+        title: "AI in Computer Engineering",
+        shortTitle: "AI in Computer Eng.",
+        desc: "How Artificial Intelligence accelerates VLSI chip floorplanning, compiler optimization, and automated software repair—featuring AlphaChip and Meta SapFix case studies.",
+        authors: "Team: 25CE127 Kushagra • 25CE101 Moksh • 25CE007 Dev",
+        slides: 10,
+        href: "ai-in-ce/index.html",
+        hasRing: false
+      },
+      {
+        code: "HSUV201",
+        category: "HSUV201",
+        title: "Psychic Failure",
+        shortTitle: "Psychic Failure",
+        desc: "When pressure, attention, or emotion gets in the way of what we know we can do—covering meaning, causes, real-world examples, and practical prevention strategies.",
+        authors: "25CE127 Kushagra Upadhyay • Prof. Mayuri Popat",
+        slides: 8,
+        href: "psychic-failure/index.html",
+        hasRing: true
+      }
+    ];
+
+    /* Distinct planet palettes cycled automatically across orbits */
+    const PLANET_PALETTES = [
+      {
+        accent: "#256D62",
+        soft: "rgba(52, 211, 153, 0.20)",
+        text: "#6EE7B7",
+        orbitStroke: "rgba(94, 234, 212, 0.72)",
+        grad: "radial-gradient(circle at 35% 35%, #34D399 0%, #1F6E61 55%, #0D302B 100%)",
+        glow: "rgba(16, 185, 129, 0.36)",
+        ringColor: "rgba(167, 243, 208, 0.72)",
+        texture: "swirl"
+      },
+      {
+        accent: "#3D4CD6",
+        soft: "rgba(129, 140, 248, 0.24)",
+        text: "#C7D2FE",
+        orbitStroke: "rgba(165, 180, 252, 0.78)",
+        grad: "linear-gradient(155deg, #818CF8 0%, #3D4CD6 52%, #1E1B5E 100%)",
+        glow: "rgba(61, 76, 214, 0.42)",
+        ringColor: "rgba(224, 231, 255, 0.85)",
+        texture: "bands"
+      },
+      {
+        accent: "#C25932",
+        soft: "rgba(251, 146, 60, 0.22)",
+        text: "#FDBA74",
+        orbitStroke: "rgba(253, 186, 116, 0.76)",
+        grad: "radial-gradient(circle at 35% 35%, #FDBA74 0%, #C25932 55%, #5C2210 100%)",
+        glow: "rgba(234, 88, 12, 0.36)",
+        ringColor: "rgba(254, 215, 170, 0.78)",
+        texture: "swirl"
+      },
+      {
+        accent: "#0284C7",
+        soft: "rgba(56, 189, 248, 0.22)",
+        text: "#7DD3FC",
+        orbitStroke: "rgba(125, 211, 252, 0.76)",
+        grad: "linear-gradient(155deg, #67E8F9 0%, #0284C7 55%, #0C2D57 100%)",
+        glow: "rgba(14, 165, 233, 0.38)",
+        ringColor: "rgba(186, 230, 253, 0.80)",
+        texture: "bands"
+      },
+      {
+        accent: "#9333EA",
+        soft: "rgba(244, 114, 182, 0.22)",
+        text: "#F9A8D4",
+        orbitStroke: "rgba(244, 114, 182, 0.76)",
+        grad: "radial-gradient(circle at 35% 35%, #F472B6 0%, #9333EA 56%, #3B0764 100%)",
+        glow: "rgba(168, 85, 247, 0.38)",
+        ringColor: "rgba(251, 207, 232, 0.78)",
+        texture: "swirl"
+      },
+      {
+        accent: "#CA8A04",
+        soft: "rgba(250, 204, 21, 0.22)",
+        text: "#FDE047",
+        orbitStroke: "rgba(253, 224, 71, 0.76)",
+        grad: "linear-gradient(155deg, #FEF08A 0%, #CA8A04 54%, #523504 100%)",
+        glow: "rgba(234, 179, 8, 0.35)",
+        ringColor: "rgba(254, 240, 138, 0.80)",
+        texture: "bands"
+      }
+    ];
+
+    const stage        = document.getElementById("stage");
+    const svg          = document.getElementById("orbitSvg");
+    const sun          = document.getElementById("sun");
+    const planetsLayer = document.getElementById("planetsLayer");
+    const pillNav      = document.getElementById("pillNav");
+    const dossier      = document.getElementById("dossier");
+    const pageFooter   = document.getElementById("pageFooter");
+
+    let selectedIdx = null;
+    let hoveredIdx  = null;
+    let isPaused    = false;
+
+    /* Assign each presentation its own distinct orbit & speed */
+    let orbits = [];
+    let planetEls = [];
+    let litEls = [];
+
+    function rebuildSystem() {
+      const total = PRESENTATIONS.length;
+      const baseSize = total <= 3 ? 92 : Math.max(58, 92 - (total - 3) * 8);
+
+      orbits = PRESENTATIONS.map((deck, i) => {
+        const palette = PLANET_PALETTES[i % PLANET_PALETTES.length];
+        const t = total === 1 ? 0.35 : i / (total - 1);
+        const orbitRatioX = total === 1 ? 0.30 : 0.24 + t * 0.20;
+        const orbitRatioY = total === 1 ? 0.30 : 0.24 + t * 0.17;
+        const speed = 0.22 - t * 0.09;
+        const angle = 2.25 + i * ((Math.PI * 2) / Math.max(1, total));
+        const size = i % 2 === 1 ? Math.round(baseSize * 0.92) : baseSize;
+
+        return {
+          ...deck,
+          index: i,
+          palette,
+          orbitRatioX,
+          orbitRatioY,
+          speed,
+          angle,
+          size
+        };
+      });
+
+      buildNav();
+      buildPlanets();
+    }
+
+    /* Build Top Navigation Pills */
+    function buildNav() {
+      pillNav.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "p-nav-btn active";
+      allBtn.dataset.idx = "all";
+      allBtn.innerHTML = "&#9737; Orbit All";
+      allBtn.addEventListener("click", () => selectPlanet(null));
+      pillNav.appendChild(allBtn);
+
+      orbits.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-nav-btn";
+        btn.dataset.idx = String(p.index);
+        btn.style.setProperty("--pill-bg", p.palette.accent);
+        btn.textContent = p.code;
+        btn.addEventListener("click", () => selectPlanet(p.index));
+        pillNav.appendChild(btn);
+      });
+
+      const sep = document.createElement("span");
+      sep.className = "nav-sep";
+      pillNav.appendChild(sep);
+
+      const pauseBtn = document.createElement("button");
+      pauseBtn.type = "button";
+      pauseBtn.className = "p-nav-btn";
+      pauseBtn.id = "pauseBtn";
+      pauseBtn.textContent = isPaused ? "Resume" : "Pause";
+      pauseBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        pauseBtn.textContent = isPaused ? "Resume" : "Pause";
+      });
+      pillNav.appendChild(pauseBtn);
+    }
+
+    /* Build Planet DOM Elements */
+    function buildPlanets() {
+      planetsLayer.innerHTML = "";
+      planetEls = [];
+      litEls = [];
+      const total = orbits.length;
+
+      orbits.forEach((p) => {
+        const el = document.createElement("div");
+        el.className = "planet";
+        el.style.setProperty("--planet-size", `${p.size}px`);
+        el.style.setProperty("--planet-box", `${p.size + 8}px`);
+        el.style.setProperty("--planet-grad", p.palette.grad);
+        el.style.setProperty("--planet-glow", p.palette.glow);
+        el.style.setProperty("--tag-soft", p.palette.soft);
+        el.style.setProperty("--tag-color", p.palette.text);
+
+        const ringBack = p.hasRing ? `
+          <svg class="ring-svg ring-back" viewBox="0 0 158 80" fill="none">
+            <path d="M 10 40 A 69 20 0 0 1 148 40" stroke="${p.palette.ringColor}" stroke-width="5" stroke-linecap="round"/>
+          </svg>` : "";
+
+        const ringFront = p.hasRing ? `
+          <svg class="ring-svg ring-front" viewBox="0 0 158 80" fill="none">
+            <path d="M 10 40 A 69 20 0 0 0 148 40" stroke="${p.palette.ringColor}" stroke-width="5" stroke-linecap="round"/>
+          </svg>` : "";
+
+        el.innerHTML = `
+          <div class="planet-visual">
+            ${ringBack}
+            <div class="planet-globe">
+              <div class="planet-texture planet-texture--${p.palette.texture}"></div>
+              <div class="planet-lit"></div>
+            </div>
+            ${ringFront}
+          </div>
+          <div class="planet-tag">
+            <code>${p.code}</code>
+            <span>${p.shortTitle}</span>
+          </div>
+        `;
+
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectPlanet(selectedIdx === p.index ? null : p.index);
+        });
+        el.addEventListener("mouseenter", () => { hoveredIdx = p.index; });
+        el.addEventListener("mouseleave", () => { hoveredIdx = null; });
+
+        planetsLayer.appendChild(el);
+        planetEls.push(el);
+        litEls.push(el.querySelector(".planet-lit"));
+      });
+
+      const noun = total === 1 ? "Presentation" : "Presentations";
+      pageFooter.textContent = `Kushagra Upadhyay • 25CE127 • ${total} Orbiting ${noun}`;
+    }
+
+    function selectPlanet(idx) {
+      selectedIdx = idx;
+
+      pillNav.querySelectorAll(".p-nav-btn[data-idx]").forEach((btn) => {
+        const match = idx === null ? btn.dataset.idx === "all" : btn.dataset.idx === String(idx);
+        btn.classList.toggle("active", match);
+      });
+
+      if (idx === null) {
+        sun.classList.remove("receded");
+        dossier.classList.remove("open");
+        planetEls.forEach((el) => el.classList.remove("is-dimmed"));
+        return;
+      }
+
+      const p = orbits[idx];
+      document.documentElement.style.setProperty("--active-accent", p.palette.accent);
+      document.documentElement.style.setProperty("--active-soft", p.palette.soft);
+      document.documentElement.style.setProperty("--active-text", p.palette.text);
+
+      sun.classList.add("receded");
+      document.getElementById("dBadge").textContent  = p.category;
+      document.getElementById("dTitle").textContent  = p.title;
+      document.getElementById("dDesc").textContent   = p.desc;
+      document.getElementById("dMeta").textContent   = p.authors;
+      document.getElementById("dSlides").textContent = typeof p.slides === "number"
+        ? `${p.code} • ${p.slides} slides`
+        : `${p.code} • Slide Deck`;
+      document.getElementById("launchBtn").setAttribute("href", p.href);
+      dossier.classList.add("open");
+
+      planetEls.forEach((el, i) => el.classList.toggle("is-dimmed", i !== idx));
+    }
+
+    /* Animated Canvas Starfield */
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    const stars = Array.from({ length: 90 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.8 + Math.random() * 1.8
+    }));
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function shortestDiff(target, cur) {
+      let d = target - cur;
+      while (d > Math.PI)  d -= 2 * Math.PI;
+      while (d < -Math.PI) d += 2 * Math.PI;
+      return d;
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.001 * s.speed + s.phase));
+        ctx.fillStyle = `rgba(226, 236, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const isMobile = w <= 780;
+      const cx = w * 0.5;
+      const cy = isMobile ? h * 0.34 : h * 0.47;
+      const ryScale = isMobile ? 0.60 : 1.0;
+
+      sun.style.left = cx + "px";
+      sun.style.top  = cy + "px";
+
+      const coords = [];
+      let backSlot = 0;
+      const nonSelectedCount = Math.max(1, orbits.length - 1);
+
+      orbits.forEach((p, i) => {
+        const rx = w * p.orbitRatioX;
+        const ry = h * p.orbitRatioY * ryScale;
+
+        if (selectedIdx !== null) {
+          const targetFront = isMobile ? Math.PI * 0.5 : (2.18 + Math.min(0.24, i * 0.08));
+          const spread = nonSelectedCount === 1
+            ? -Math.PI * 0.34
+            : -Math.PI * (0.20 + 0.55 * (backSlot / (nonSelectedCount - 1)));
+          const target = (i === selectedIdx) ? targetFront : spread;
+          if (i !== selectedIdx) backSlot++;
+          p.angle += shortestDiff(target, p.angle) * Math.min(1, dt * 4.8);
+        } else if (!isPaused) {
+          const slow = hoveredIdx === i ? 0.18 : 1.0;
+          p.angle += p.speed * slow * dt;
+        }
+
+        const x = cx + rx * Math.cos(p.angle);
+        const y = cy + ry * Math.sin(p.angle);
+        coords[i] = { x, y };
+
+        /* Dynamic Sun-facing lighting */
+        const litDeg = Math.atan2(cy - y, cx - x) * (180 / Math.PI);
+        litEls[i].style.transform = `rotate(${litDeg.toFixed(1)}deg)`;
+
+        const sinA = Math.sin(p.angle);
+        let scale = 0.84 + 0.26 * ((sinA + 1) / 2);
+        let zIdx  = sinA >= 0 ? 18 : 6;
+
+        if (selectedIdx === i) {
+          scale = isMobile ? 1.24 : 1.54;
+          zIdx = 26;
+        } else if (selectedIdx !== null) {
+          scale = 0.74;
+          zIdx = 5;
+        }
+
+        const el = planetEls[i];
+        el.style.left = x + "px";
+        el.style.top  = y + "px";
+        el.style.zIndex = zIdx;
+        el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+      });
+
+      /* Draw concentric orbit ellipses + active pointer arc */
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const ellipses = orbits.map((p, i) => {
+        const rx = w * p.orbitRatioX;
+        const ry = h * p.orbitRatioY * ryScale;
+        const isActive = selectedIdx === i || hoveredIdx === i;
+        const strokeAttr = isActive ? `stroke="${p.palette.orbitStroke}"` : "";
+        return `<ellipse class="orbit-track ${isActive ? 'active' : ''}" ${strokeAttr} cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" />`;
+      }).join("");
+
+      let pointerMarkup = "";
+      if (selectedIdx !== null && !isMobile) {
+        const pt = coords[selectedIdx];
+        const pal = orbits[selectedIdx].palette;
+        const targetX = Math.max(pt.x + 80, w - 420);
+        const targetY = h * 0.50;
+        pointerMarkup = `<path class="pointer-line" stroke="${pal.orbitStroke}" d="M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)} Q ${((pt.x + targetX) / 2).toFixed(1)} ${(pt.y - 24).toFixed(1)} ${targetX.toFixed(1)} ${targetY.toFixed(1)}" />`;
+      }
+
+      svg.innerHTML = ellipses + pointerMarkup;
+      requestAnimationFrame(frame);
+    }
+
+    sun.addEventListener("click", (e) => { e.stopPropagation(); selectPlanet(null); });
+    stage.addEventListener("click", (e) => {
+      if (selectedIdx !== null && !e.target.closest(".planet") && !e.target.closest(".dossier")) {
+        selectPlanet(null);
+      }
+    });
+    document.getElementById("dClose").addEventListener("click", () => selectPlanet(null));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Escape") selectPlanet(null);
+      if (e.key === " ") {
+        e.preventDefault();
+        document.getElementById("pauseBtn")?.click();
+      }
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= orbits.length) {
+        selectPlanet(num - 1);
+      }
+    });
+
+    async function discoverGitHubPages() {
+      if (!location.hostname.endsWith("github.io")) return;
+      try {
+        const res = await fetch("https://api.github.com/repos/Kushagra-Upadhyay08/Presentations/contents");
+        if (!res.ok) return;
+        const items = await res.json();
+        const known = new Set(PRESENTATIONS.map((d) => d.href.replace(/\/index\.html$/, "")));
+        let added = false;
+
+        for (const item of items) {
+          if (item.name.startsWith(".") || item.name === "index.html") continue;
+          const isDir = item.type === "dir";
+          const isHtml = item.type === "file" && item.name.endsWith(".html");
+          if (!isDir && !isHtml) continue;
+          if (known.has(item.name)) continue;
+
+          const targetHref = isDir ? `${item.name}/index.html` : item.name;
+          let title = item.name.replace(/[-_]/g, " ").replace(/\.html$/i, "");
+          title = title.replace(/\b\w/g, (c) => c.toUpperCase());
+
+          try {
+            const pageRes = await fetch(targetHref);
+            if (!pageRes.ok) continue;
+            const htmlText = await pageRes.text();
+            const m = htmlText.match(/<title>([^<]+)<\/title>/i);
+            if (m && m[1]) title = m[1].split(/[•—|]/)[0].trim();
+          } catch (_) {
+            if (isDir) continue;
+          }
+
+          PRESENTATIONS.push({
+            code: item.name.replace(/\.html$/i, "").toUpperCase().slice(0, 10),
+            category: "Presentation",
+            title,
+            shortTitle: title.length > 22 ? title.slice(0, 20) + "…" : title,
+            desc: `Slide deck loaded from ${targetHref}.`,
+            authors: "25CE127 Kushagra Upadhyay",
+            slides: "Deck",
+            href: targetHref,
+            hasRing: PRESENTATIONS.length % 2 === 1
+          });
+          known.add(item.name);
+          added = true;
+        }
+
+        if (added) rebuildSystem();
+      } catch (_) {}
+    }
+
+    rebuildSystem();
+    discoverGitHubPages();
+    requestAnimationFrame(frame);
+  </script>
 </body>
 </html>
