@@ -227,14 +227,16 @@
        ================================================================ */
     .planet {
       position: absolute;
-      transform: translate(-50%, -50%);
+      left: 0;
+      top: 0;
+      transform: translate3d(0, 0, 0) translate(-50%, -50%);
       cursor: pointer;
       user-select: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      will-change: left, top, transform;
-      transition: opacity 0.3s ease, filter 0.3s ease;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease, filter 0.35s ease;
     }
 
     .planet-visual {
@@ -263,8 +265,12 @@
 
     .planet-texture {
       position: absolute;
-      inset: 0;
-      animation: cloudDrift 20s linear infinite;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 240px;
+      will-change: transform;
+      animation: cloudDrift 22s linear infinite;
     }
 
     .planet-texture--swirl {
@@ -273,7 +279,8 @@
     }
 
     .planet-texture--bands {
-      inset: -10%;
+      top: -12%;
+      bottom: -12%;
       background: repeating-linear-gradient(
         -18deg,
         rgba(255, 255, 255, 0.14) 0,
@@ -286,8 +293,8 @@
     }
 
     @keyframes cloudDrift {
-      from { background-position: 0 0; }
-      to   { background-position: 120px 0; }
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-120px, 0, 0); }
     }
 
     .planet-lit {
@@ -339,9 +346,7 @@
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background: rgba(11, 16, 32, 0.80);
+      background: rgba(11, 16, 34, 0.88);
       color: #F8FAFC;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -745,6 +750,9 @@
     let orbits = [];
     let planetEls = [];
     let litEls = [];
+    let orbitEllipseEls = [];
+    let pointerArcEl = null;
+    let stageMetrics = { w: 1000, h: 520, cx: 500, cy: 244, isMobile: false, ryScale: 1 };
 
     function rebuildSystem() {
       const total = PRESENTATIONS.length;
@@ -768,12 +776,76 @@
           orbitRatioY,
           speed,
           angle,
-          size
+          size,
+          curScale: 1,
+          curSpeedScale: 1,
+          lastZ: -1
         };
       });
 
       buildNav();
       buildPlanets();
+      buildOrbitsSvg();
+      syncStageMetrics();
+    }
+
+    function buildOrbitsSvg() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+      orbitEllipseEls = orbits.map(() => {
+        const el = document.createElementNS(svgNS, "ellipse");
+        el.setAttribute("class", "orbit-track");
+        svg.appendChild(el);
+        return el;
+      });
+      pointerArcEl = document.createElementNS(svgNS, "path");
+      pointerArcEl.setAttribute("class", "pointer-line");
+      pointerArcEl.style.display = "none";
+      svg.appendChild(pointerArcEl);
+      updateOrbitHighlights();
+    }
+
+    function syncStageMetrics() {
+      const w = stage.clientWidth || 1000;
+      const h = stage.clientHeight || 520;
+      const isMobile = w <= 780;
+      const cx = w * 0.5;
+      const cy = isMobile ? h * 0.34 : h * 0.47;
+      const ryScale = isMobile ? 0.60 : 1.0;
+
+      stageMetrics = { w, h, cx, cy, isMobile, ryScale };
+      sun.style.left = cx + "px";
+      sun.style.top  = cy + "px";
+
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      orbits.forEach((p, i) => {
+        const el = orbitEllipseEls[i];
+        if (!el) return;
+        el.setAttribute("cx", cx.toFixed(1));
+        el.setAttribute("cy", cy.toFixed(1));
+        el.setAttribute("rx", (w * p.orbitRatioX).toFixed(1));
+        el.setAttribute("ry", (h * p.orbitRatioY * ryScale).toFixed(1));
+      });
+    }
+
+    function updateOrbitHighlights() {
+      orbitEllipseEls.forEach((el, i) => {
+        const isActive = selectedIdx === i || hoveredIdx === i;
+        el.classList.toggle("active", isActive);
+        if (isActive) {
+          el.setAttribute("stroke", orbits[i].palette.orbitStroke);
+        } else {
+          el.removeAttribute("stroke");
+        }
+      });
+      if (pointerArcEl) {
+        if (selectedIdx !== null && !stageMetrics.isMobile) {
+          pointerArcEl.setAttribute("stroke", orbits[selectedIdx].palette.orbitStroke);
+          pointerArcEl.style.display = "";
+        } else {
+          pointerArcEl.style.display = "none";
+        }
+      }
     }
 
     /* Build Top Navigation Pills */
@@ -862,8 +934,8 @@
           e.stopPropagation();
           selectPlanet(selectedIdx === p.index ? null : p.index);
         });
-        el.addEventListener("mouseenter", () => { hoveredIdx = p.index; });
-        el.addEventListener("mouseleave", () => { hoveredIdx = null; });
+        el.addEventListener("mouseenter", () => { hoveredIdx = p.index; updateOrbitHighlights(); });
+        el.addEventListener("mouseleave", () => { hoveredIdx = null; updateOrbitHighlights(); });
 
         planetsLayer.appendChild(el);
         planetEls.push(el);
@@ -886,6 +958,7 @@
         sun.classList.remove("receded");
         dossier.classList.remove("open");
         planetEls.forEach((el) => el.classList.remove("is-dimmed"));
+        updateOrbitHighlights();
         return;
       }
 
@@ -906,6 +979,7 @@
       dossier.classList.add("open");
 
       planetEls.forEach((el, i) => el.classList.toggle("is-dimmed", i !== idx));
+      updateOrbitHighlights();
     }
 
     /* Animated Canvas Starfield */
@@ -922,8 +996,12 @@
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      syncStageMetrics();
     }
     window.addEventListener("resize", resizeCanvas);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(syncStageMetrics).observe(stage);
+    }
     resizeCanvas();
 
     function shortestDiff(target, cur) {
@@ -935,31 +1013,27 @@
 
     let last = performance.now();
     function frame(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const tSec = now * 0.001;
       for (const s of stars) {
-        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.001 * s.speed + s.phase));
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
         ctx.fillStyle = `rgba(226, 236, 255, ${alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      const isMobile = w <= 780;
-      const cx = w * 0.5;
-      const cy = isMobile ? h * 0.34 : h * 0.47;
-      const ryScale = isMobile ? 0.60 : 1.0;
+      const { w, h, cx, cy, isMobile, ryScale } = stageMetrics;
+      const angleEase = 1 - Math.exp(-5.4 * dt);
+      const scaleEase = 1 - Math.exp(-7.5 * dt);
+      const speedEase = 1 - Math.exp(-6.5 * dt);
 
-      sun.style.left = cx + "px";
-      sun.style.top  = cy + "px";
-
-      const coords = [];
       let backSlot = 0;
       const nonSelectedCount = Math.max(1, orbits.length - 1);
+      let selX = 0, selY = 0;
 
       orbits.forEach((p, i) => {
         const rx = w * p.orbitRatioX;
@@ -972,59 +1046,53 @@
             : -Math.PI * (0.20 + 0.55 * (backSlot / (nonSelectedCount - 1)));
           const target = (i === selectedIdx) ? targetFront : spread;
           if (i !== selectedIdx) backSlot++;
-          p.angle += shortestDiff(target, p.angle) * Math.min(1, dt * 4.8);
-        } else if (!isPaused) {
-          const slow = hoveredIdx === i ? 0.18 : 1.0;
-          p.angle += p.speed * slow * dt;
+          p.angle += shortestDiff(target, p.angle) * angleEase;
+          p.curSpeedScale += (0 - p.curSpeedScale) * speedEase;
+        } else {
+          const targetSpeedScale = isPaused ? 0 : (hoveredIdx === i ? 0.16 : 1.0);
+          p.curSpeedScale += (targetSpeedScale - p.curSpeedScale) * speedEase;
+          p.angle += p.speed * p.curSpeedScale * dt;
         }
 
         const x = cx + rx * Math.cos(p.angle);
         const y = cy + ry * Math.sin(p.angle);
-        coords[i] = { x, y };
+        if (i === selectedIdx) { selX = x; selY = y; }
 
         /* Dynamic Sun-facing lighting */
         const litDeg = Math.atan2(cy - y, cx - x) * (180 / Math.PI);
         litEls[i].style.transform = `rotate(${litDeg.toFixed(1)}deg)`;
 
         const sinA = Math.sin(p.angle);
-        let scale = 0.84 + 0.26 * ((sinA + 1) / 2);
-        let zIdx  = sinA >= 0 ? 18 : 6;
+        let targetScale = 0.84 + 0.26 * ((sinA + 1) / 2);
+        let zIdx = sinA >= 0 ? 18 : 6;
 
         if (selectedIdx === i) {
-          scale = isMobile ? 1.24 : 1.54;
+          targetScale = isMobile ? 1.24 : 1.54;
           zIdx = 26;
         } else if (selectedIdx !== null) {
-          scale = 0.74;
+          targetScale = 0.74;
           zIdx = 5;
         }
 
+        p.curScale += (targetScale - p.curScale) * scaleEase;
+
         const el = planetEls[i];
-        el.style.left = x + "px";
-        el.style.top  = y + "px";
-        el.style.zIndex = zIdx;
-        el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        if (p.lastZ !== zIdx) {
+          el.style.zIndex = zIdx;
+          p.lastZ = zIdx;
+        }
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${p.curScale.toFixed(4)})`;
       });
 
-      /* Draw concentric orbit ellipses + active pointer arc */
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      const ellipses = orbits.map((p, i) => {
-        const rx = w * p.orbitRatioX;
-        const ry = h * p.orbitRatioY * ryScale;
-        const isActive = selectedIdx === i || hoveredIdx === i;
-        const strokeAttr = isActive ? `stroke="${p.palette.orbitStroke}"` : "";
-        return `<ellipse class="orbit-track ${isActive ? 'active' : ''}" ${strokeAttr} cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" />`;
-      }).join("");
-
-      let pointerMarkup = "";
-      if (selectedIdx !== null && !isMobile) {
-        const pt = coords[selectedIdx];
-        const pal = orbits[selectedIdx].palette;
-        const targetX = Math.max(pt.x + 80, w - 420);
+      if (selectedIdx !== null && !isMobile && pointerArcEl) {
+        const targetX = Math.max(selX + 80, w - 420);
         const targetY = h * 0.50;
-        pointerMarkup = `<path class="pointer-line" stroke="${pal.orbitStroke}" d="M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)} Q ${((pt.x + targetX) / 2).toFixed(1)} ${(pt.y - 24).toFixed(1)} ${targetX.toFixed(1)} ${targetY.toFixed(1)}" />`;
+        pointerArcEl.setAttribute(
+          "d",
+          `M ${selX.toFixed(1)} ${selY.toFixed(1)} Q ${((selX + targetX) / 2).toFixed(1)} ${(selY - 24).toFixed(1)} ${targetX.toFixed(1)} ${targetY.toFixed(1)}`
+        );
       }
 
-      svg.innerHTML = ellipses + pointerMarkup;
       requestAnimationFrame(frame);
     }
 
