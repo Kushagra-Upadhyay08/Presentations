@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUCHAK — Samved Hackathon 2026 Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #E6EAF0;
+      --bg-slide: #FFFFFF;
+      --royal: #0468BF;
+      --royal-deep: #1E467A;
+      --blue-link: #2E64B5;
+      --ink: #141A21;
+      --muted: #4A5563;
+      --border: #D8E0EA;
+      --purple-ring: #7C5AA8;
+      --sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Merriweather', Georgia, serif;
+      --mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(4, 104, 191, 0.08), transparent 44%),
+        radial-gradient(circle at 86% 84%, rgba(124, 90, 168, 0.07), transparent 44%),
+        var(--bg-stage);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-wrapper {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 14px 20px 6px;
+    }
+
+    body.fullscreen-mode .stage-wrapper { padding: 0; }
+    body.fullscreen-mode .controls-bar { display: none; }
+
+    .slide-viewport {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      border-radius: 12px;
+      box-shadow: 0 22px 58px rgba(20, 32, 54, 0.16), 0 4px 14px rgba(20, 32, 54, 0.06);
+      background: var(--bg-slide);
+      border: 1px solid rgba(20, 32, 54, 0.08);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 0.28s ease both;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================================================================
+       SHARED HEADER & FOOTER BAND
+       ================================================================ */
+    .s-header {
+      height: 82px;
+      padding: 10px 28px 4px;
+      display: grid;
+      grid-template-columns: 200px 1fr 310px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .team-oval {
+      width: 142px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--purple-ring);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 800;
+      color: #182028;
+      background: #FDFCFF;
+    }
+
+    .s-title-main {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #0E141B;
+    }
+
+    .s-logos {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .s-logos img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .s-body {
+      flex: 1;
+      padding: 6px 28px 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .s-footer {
+      height: 36px;
+      background: var(--royal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .s-footer-num {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    /* ================================================================
+       SLIDE 1: TITLE PAGE
+       ================================================================ */
+    .s1-wrap {
+      position: relative;
+      height: 100%;
+      padding: 36px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s1-hex-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .s1-top {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .s1-hack-title {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 900;
+      color: #1E467A;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .s1-sub {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #11161C;
+    }
+
+    .s1-main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+    }
+
+    .s1-fields {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .s1-fields li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 25px;
+      font-weight: 700;
+      color: #11161C;
+    }
+
+    .s1-fields li::before {
+      content: "•";
+      font-size: 28px;
+      color: #11161C;
+    }
+
+    .s1-line {
+      flex: 1;
+      max-width: 240px;
+      height: 2px;
+      border-bottom: 2px dashed rgba(30, 70, 122, 0.25);
+    }
+
+    .s1-logos-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 48px;
+      padding-right: 12px;
+    }
+
+    .s1-logos-col img {
+      height: 110px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ================================================================
+       SLIDE 2: PROPOSED SOLUTION + SYSTEM ARCHITECTURE
+       ================================================================ */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .sec-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #2B5C9E;
+      border-bottom: 2.5px solid #2B5C9E;
+      padding-bottom: 2px;
+      margin-bottom: 10px;
+    }
+
+    .s2-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.38;
+      color: #1A222B;
+    }
+
+    .s2-bullets > li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .s2-bullets > li::before {
+      content: "▫";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1E467A;
+      font-weight: 800;
+    }
+
+    .s2-sublist {
+      list-style: none;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 14px;
+    }
+
+    .s2-sublist li::before {
+      content: "➤ ";
+      color: #1E467A;
+      font-size: 11px;
+    }
+
+    /* System Architecture Crisp Vector Card */
+    .arch-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FAFCFF;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .arch-banner {
+      align-self: center;
+      background: #F4DE88;
+      border: 1px solid #D4B44B;
+      border-radius: 6px;
+      padding: 3px 22px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2D2306;
+    }
+
+    .arch-top-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .arch-node {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 4px 8px;
+      color: #1E3A8A;
+    }
+
+    .arch-node--green { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+    .arch-node--amber { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+
+    .arch-mid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr 0.85fr;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .arch-col {
+      background: #FFFFFF;
+      border: 1px solid #DCE4EE;
+      border-radius: 7px;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .arch-col h4 {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-align: center;
+      color: #0F172A;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 3px;
+    }
+
+    .arch-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 9.2px;
+      line-height: 1.24;
+      color: #1E293B;
+    }
+
+    .arch-rbac {
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+      padding: 5px 8px;
+    }
+
+    .arch-rbac-head {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      background: #FEF3C7;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-bottom: 5px;
+    }
+
+    .arch-rbac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      font-size: 8.8px;
+      line-height: 1.25;
+    }
+
+    .arch-rbac-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 4px 5px;
+    }
+
+    .arch-rbac-card strong {
+      display: block;
+      font-size: 9.2px;
+      color: #1E467A;
+      margin-bottom: 2px;
+    }
+
+    .arch-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .arch-chip {
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #E2E8F0;
+      color: #1E293B;
+    }
+
+    /* ================================================================
+       SLIDE 3: TECHNICAL APPROACH
+       ================================================================ */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .tech-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid #475569;
+      border-bottom: 1.5px solid #475569;
+    }
+
+    .tech-table tr {
+      border-bottom: 1px solid #94A3B8;
+    }
+
+    .tech-table th {
+      width: 128px;
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0F172A;
+      border-right: 1.5px solid #94A3B8;
+    }
+
+    .tech-table td {
+      padding: 8px 10px;
+    }
+
+    .tech-row-icons {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+    }
+
+    .tech-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1E293B;
+      text-align: center;
+    }
+
+    .flow-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FAFCFF;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .flow-title {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .flow-step {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 9.2px;
+      line-height: 1.26;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 9.8px;
+      color: #1E467A;
+      margin-bottom: 1px;
+    }
+
+    .flow-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0468BF;
+      line-height: 1;
+    }
+
+    /* ================================================================
+       SLIDE 4: FEASIBILITY AND VIABILITY
+       ================================================================ */
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px 28px;
+      height: 100%;
+      padding: 4px 4px;
+    }
+
+    .s4-quad h3 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: #3669AE;
+      border-bottom: 2px solid #3669AE;
+      margin-bottom: 7px;
+      padding-bottom: 2px;
+    }
+
+    .s4-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #141A21;
+    }
+
+    .s4-list--big {
+      font-size: 15.5px;
+      gap: 7px;
+    }
+
+    .s4-list li::before {
+      content: "➤ ";
+      color: #1E293B;
+      font-size: 12px;
+    }
+
+    /* ================================================================
+       SLIDE 5: IMPACT AND BENEFITS
+       ================================================================ */
+    .s5-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .benefits-tree {
+      background: #FAFBFD;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bt-root {
+      background: #FCD34D;
+      border: 1px solid #D97706;
+      border-radius: 8px;
+      padding: 6px 24px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1F1603;
+    }
+
+    .bt-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    .bt-node {
+      border-radius: 7px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .s5-impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.6px;
+      line-height: 1.34;
+    }
+
+    .s5-impact-list li::before { content: "• "; font-weight: 800; }
+
+    .s5-benefits-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.4px;
+      line-height: 1.32;
+    }
+
+    .s5-cat h4 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 2px;
+    }
+
+    .s5-cat ul {
+      list-style: none;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .s5-cat li::before { content: "• "; font-weight: 800; }
+
+    /* ================================================================
+       SLIDE 6: RESEARCH AND REFERENCES
+       ================================================================ */
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.6px;
+      line-height: 1.34;
+    }
+
+    .ref-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .ref-link {
+      display: inline-block;
+      margin-top: 2px;
+      color: #1D4ED8;
+      text-decoration: underline;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      border: 1px solid #CBD5E1;
+    }
+
+    .comp-table th {
+      background: #4F78B8;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 700;
+      border: 1px solid #3F639C;
+    }
+
+    .comp-table td {
+      padding: 6.5px 9px;
+      border: 1px solid #D5DEE8;
+      color: #1E293B;
+    }
+
+    .comp-table tr:nth-child(even) td { background: #EFF4FA; }
+
+    .st-ok { color: #059669; font-weight: 700; }
+    .st-warn { color: #D97706; font-weight: 700; }
+    .st-no { color: #DC2626; font-weight: 700; }
+
+    /* ================================================================
+       BOTTOM PRESENTATION CONTROLS BAR
+       ================================================================ */
+    .controls-bar {
+      height: 46px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 18px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .c-btn {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .c-btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+    .c-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: var(--royal);
+      border-color: var(--royal);
+      color: #FFFFFF;
+    }
+
+    .counter-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div class="stage-wrapper" id="stageWrapper">
+      <div class="slide-viewport" id="slideViewport">
+
+        <!-- ==================== SLIDE 1: TITLE PAGE ==================== -->
+        <section class="slide active" id="slide-1">
+          <div class="s1-wrap">
+            <svg class="s1-hex-bg" viewBox="0 0 1280 720" fill="none">
+              <polygon points="840,145 1015,145 1102,380 1015,615 840,615 753,380" fill="#ECEEF0" />
+              <polygon points="735,95 815,95 855,175 815,255 735,255 695,175" stroke="#FFFFFF" stroke-width="14" opacity="0.7" />
+              <polygon points="645,420 695,420 720,475 695,530 645,530 620,475" fill="#E9EBEE" />
+            </svg>
+
+            <div class="s1-top">
+              <h1 class="s1-hack-title">“SAMVED” HACKATHON 2026</h1>
+              <div class="s1-sub">&bull; TITLE PAGE</div>
+            </div>
+
+            <div class="s1-main">
+              <ul class="s1-fields">
+                <li>Problem Statement ID &ndash; <span class="s1-line"></span></li>
+                <li>Problem Statement Title &ndash; <span class="s1-line"></span></li>
+                <li>Theme &ndash; <span class="s1-line"></span></li>
+                <li>Team ID &ndash; <span class="s1-line"></span></li>
+                <li>Team Name (Registered on portal) <span style="font-weight:600; color:#1E467A;">&ndash; Suchak</span></li>
+              </ul>
+
+              <div class="s1-logos-col">
+                <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+                <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: PROPOSED SOLUTION ==================== -->
+        <section class="slide" id="slide-2">
+          <header class="s-header">
+            <div class="team-oval">Suchak</div>
+            <h2 class="s-title-main">IDEA TITLE</h2>
+            <div class="s-logos">
+              <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+            </div>
+          </header>
+
+          <div class="s-body">
+            <div class="s2-grid">
+              <div>
+                <h3 class="sec-heading">&#10070; Proposed Solution</h3>
+                <ul class="s2-bullets">
+                  <li><strong>Integrated Digital Platform:</strong> SUCHAK is a centralized, location-verified web platform that enables citizens to report road damage using photos and GPS, ensuring accurate and evidence-based complaints.</li>
+                  <li><strong>Smart Verification Mechanism:</strong> The system prevents duplicate reports to ensure authenticity, reducing false complaints and improving data reliability.</li>
+                  <li><strong>Automated Workflow Management:</strong> Verified complaints are automatically routed to the appropriate municipal departments, eliminating manual delays and improving inter-department coordination.</li>
+                  <li><strong>Priority-Based Resolution System:</strong> Each complaint is assigned a priority score based on severity, location risk, and traffic conditions, ensuring urgent issues are resolved first.</li>
+                  <li><strong>Real-Time Monitoring &amp; Transparency:</strong> Live status tracking, notifications, and audit logs keep citizens informed and ensure accountability at every stage of resolution.</li>
+                  <li><strong>Performance &amp; Quality Control:</strong> Contractor monitoring, repair history, and officer dashboards enable performance evaluation and ensure high-quality maintenance work.</li>
+                  <li>
+                    <strong>Innovative Citizen-Centric Features:</strong>
+                    <ul class="s2-sublist">
+                      <li><strong>Heatmap:</strong> Color map shows high-risk zones, helping authorities take fast action and reduce accidents.</li>
+                      <li><strong>Emergency Alerts:</strong> Gives drivers real-time alerts like <em>“Pothole ahead in 120m”</em> to prevent accidents and ensure safe driving.</li>
+                      <li><strong>Leaderboards:</strong> Ranking system motivates departments and citizens to improve performance through healthy competition daily.</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Crisp HTML System Architecture -->
+              <div class="arch-box">
+                <div class="arch-banner">System Architecture</div>
+
+                <div class="arch-top-flow">
+                  <div class="arch-node arch-node--amber">Citizen Mobile App<br/><small>(Android / iOS / Web)</small></div>
+                  <span>&#8644; REST API</span>
+                  <div class="arch-node">Web Application<br/><small>(React Portal)</small></div>
+                  <span>&#8644; Req / Res</span>
+                  <div class="arch-node arch-node--green">Server<br/><small>(Node + Express)</small></div>
+                  <span>&#8644; Query</span>
+                  <div class="arch-node">DB<br/><small>(PostgreSQL)</small></div>
+                </div>
+
+                <div class="arch-mid">
+                  <div class="arch-col">
+                    <h4>Client System</h4>
+                    <div class="arch-item">Citizen Mobile Application</div>
+                    <div class="arch-item">Citizen Web Portal</div>
+                    <div class="arch-item">Admin Web Dashboard</div>
+                    <div class="arch-item">Contractor Portal</div>
+                    <h4 style="margin-top:4px;">Authentication</h4>
+                    <div class="arch-item">OTP-Based User Auth</div>
+                    <div class="arch-item">Role-Based Access (RBAC)</div>
+                    <div class="arch-item">JWT Session Logic</div>
+                  </div>
+
+                  <div class="arch-col">
+                    <h4>Web Application Core</h4>
+                    <div class="arch-item">Complaint Registration &amp; Real-Time GPS Validation</div>
+                    <div class="arch-item">Multimedia Upload (Photo + Timestamp)</div>
+                    <div class="arch-item">AI-Based Complaint Classification (Damage Type &amp; Severity)</div>
+                    <div class="arch-item">Automated SLA Tracking &amp; Escalation</div>
+                    <div class="arch-item">Role-Based Notifications &amp; Alerts</div>
+                    <div class="arch-item">Digital Workflows &amp; Duplicate Filtering</div>
+                  </div>
+
+                  <div class="arch-col">
+                    <h4>Services &amp; Data</h4>
+                    <div class="arch-item">GIS / Mapping Service</div>
+                    <div class="arch-item">Notification Services</div>
+                    <div class="arch-item">Cloud Storage Service</div>
+                    <div class="arch-item">User Accounts &amp; Roles</div>
+                    <div class="arch-item">Complaint Records</div>
+                    <div class="arch-item">GPS &amp; Ward Coordinates</div>
+                    <div class="arch-item">SLA Audit Logs</div>
+                  </div>
+                </div>
+
+                <div class="arch-rbac">
+                  <div class="arch-rbac-head">Restricted Functional Modules (Role-Based Access Control)</div>
+                  <div class="arch-rbac-grid">
+                    <div class="arch-rbac-card">
+                      <strong>Citizen</strong>
+                      Submit complaint &amp; track status, Receive alerts, View safety map
+                    </div>
+                    <div class="arch-rbac-card">
+                      <strong>Ward / Dept Admin</strong>
+                      Verify complaints, Assign tasks, Monitor SLA compliance
+                    </div>
+                    <div class="arch-rbac-card">
+                      <strong>Contractor</strong>
+                      Receive work orders, Update progress, Upload repair proof
+                    </div>
+                    <div class="arch-rbac-card">
+                      <strong>System Admin</strong>
+                      System monitoring, User management, Policy settings
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-chips">
+                  <span class="arch-chip">AI Services</span>
+                  <span class="arch-chip">Damage Detection</span>
+                  <span class="arch-chip">Severity Assessment</span>
+                  <span class="arch-chip">Ward Mapping</span>
+                  <span class="arch-chip">Priority Engine</span>
+                  <span class="arch-chip">SLA Breach Alerts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="s-footer">
+            <span>SUCHAK &bull; Smart Urban Road &amp; Infrastructure Reporting</span>
+            <span class="s-footer-num">2</span>
+          </footer>
+        </section>
+
+        <!-- ==================== SLIDE 3: TECHNICAL APPROACH ==================== -->
+        <section class="slide" id="slide-3">
+          <header class="s-header">
+            <div class="team-oval">Suchak</div>
+            <h2 class="s-title-main">TECHNICAL APPROACH</h2>
+            <div class="s-logos">
+              <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+            </div>
+          </header>
+
+          <div class="s-body">
+            <div class="s3-grid">
+              <!-- Tech Stack Table -->
+              <table class="tech-table">
+                <tr>
+                  <th>Frontend</th>
+                  <td>
+                    <div class="tech-row-icons">
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#087EA4" stroke-width="1.6"><circle cx="12" cy="12" r="2.2" fill="#087EA4"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                        <span>React.js</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="34" height="36" viewBox="0 0 24 24"><path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#E34F26"/><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">5</text></svg>
+                        <span>HTML5</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="34" height="36" viewBox="0 0 24 24"><path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#1572B6"/><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">3</text></svg>
+                        <span>CSS3</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="34" height="36" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#F7DF1E"/><text x="14" y="18" text-anchor="middle" fill="#111" font-size="10" font-weight="900">JS</text></svg>
+                        <span>JavaScript</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" fill="#DCFCE7"/><circle cx="15" cy="10" r="2" fill="#EF4444" stroke="none"/></svg>
+                        <span>Leaflet / Maps API</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Backend</th>
+                  <td>
+                    <div class="tech-row-icons">
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7" fill="#5FA04E"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="800">Node</text></svg>
+                        <span>Node.js</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1E293B"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="9.5" font-weight="700">ex</text></svg>
+                        <span>Express.js</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="#336791"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">SQL</text></svg>
+                        <span>PostgreSQL</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" fill="#0F172A"/><circle cx="12" cy="12" r="4" fill="#38BDF8"/></svg>
+                        <span>JWT Auth</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>AI &amp; Analytics</th>
+                  <td>
+                    <div class="tech-row-icons">
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#3776AB"/><text x="12" y="15" text-anchor="middle" fill="#FFD43B" font-size="9" font-weight="800">Py</text></svg>
+                        <span>Python Image Analysis</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><polygon points="12 3 22 20 2 20" fill="#DC2626"/><text x="12" y="18" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800">!</text></svg>
+                        <span>Damage Severity Scoring</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2"><rect x="4" y="4" width="10" height="10" rx="2" fill="#DBEAFE"/><rect x="10" y="10" width="10" height="10" rx="2" fill="#BFDBFE"/></svg>
+                        <span>Duplicate Detection</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Real-Time &amp;<br/>Infrastructure</th>
+                  <td>
+                    <div class="tech-row-icons">
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0F172A"/><polygon points="13 5 7 13 12 13 11 19 17 11 12 11" fill="#FACC15"/></svg>
+                        <span>Socket.IO</span>
+                      </div>
+                      <div class="tech-badge">
+                        <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" fill="#DC2626"/><circle cx="12" cy="9" r="2.5" fill="#FFF"/></svg>
+                        <span>GPS / Geolocation API</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Functional Flow Diagram -->
+              <div class="flow-box">
+                <div class="flow-title">Citizen Infrastructure Issue Management System &ndash; Functional Flow</div>
+
+                <div class="flow-step">
+                  <strong>1. Citizen Registration &amp; Secure Login</strong>
+                  Profile stored with verified identity, OTP authentication &amp; live GPS validation within city boundary.
+                </div>
+                <div class="flow-arrow">&darr;</div>
+
+                <div class="flow-split">
+                  <div class="flow-step">
+                    <strong>2. Complaint Submission</strong>
+                    Issue description, photo upload, automatic GPS capture &amp; timestamp lock.
+                  </div>
+                  <div class="flow-step" style="background:#EFF6FF; border-color:#BFDBFE;">
+                    <strong>AI Classification</strong>
+                    Damage type identification, severity assessment &amp; duplicate check.
+                  </div>
+                </div>
+                <div class="flow-arrow">&darr;</div>
+
+                <div class="flow-split">
+                  <div class="flow-step">
+                    <strong>3. Priority Assignment</strong>
+                    Critical / High / Normal score based on severity &amp; traffic risk.
+                  </div>
+                  <div class="flow-step">
+                    <strong>4. Department Allocation</strong>
+                    Auto-routed to Road Engineering, Drainage, or Stormwater.
+                  </div>
+                </div>
+                <div class="flow-arrow">&darr;</div>
+
+                <div class="flow-split">
+                  <div class="flow-step">
+                    <strong>5. Admin Verification &amp; Work Order</strong>
+                    Admin validates authenticity; digital work order issued &amp; SLA timer starts.
+                  </div>
+                  <div class="flow-step">
+                    <strong>6. Execution &amp; Proof of Repair</strong>
+                    Contractor logs progress; submits GPS-locked before/after photos &rarr; Resolved.
+                  </div>
+                </div>
+                <div class="flow-arrow">&darr;</div>
+
+                <div class="flow-split">
+                  <div class="flow-step" style="background:#FEF2F2; border-color:#FECACA;">
+                    <strong>Safety Heatmap &amp; Alerts</strong>
+                    High-risk zones highlighted; real-time alerts sent to nearby drivers.
+                  </div>
+                  <div class="flow-step" style="background:#ECFDF5; border-color:#A7F3D0;">
+                    <strong>Analytics &amp; Citizen Updates</strong>
+                    Triggered notifications (Submitted &rarr; Verified &rarr; Assigned &rarr; Resolved) &amp; SLA reports.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="s-footer">
+            <span>SUCHAK &bull; Full-Stack &amp; AI Architecture</span>
+            <span class="s-footer-num">3</span>
+          </footer>
+        </section>
+
+        <!-- ==================== SLIDE 4: FEASIBILITY AND VIABILITY ==================== -->
+        <section class="slide" id="slide-4">
+          <header class="s-header">
+            <div class="team-oval">Suchak</div>
+            <h2 class="s-title-main">FEASIBILITY AND VIABILITY</h2>
+            <div class="s-logos">
+              <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+            </div>
+          </header>
+
+          <div class="s-body">
+            <div class="s4-grid">
+              <div class="s4-quad">
+                <h3>&#128200; VIABILITY</h3>
+                <ul class="s4-list">
+                  <li>Road issues are captured with geo-tagged photos and time-stamps, ensuring accurate location verification</li>
+                  <li>Duplicate detection prevents multiple reports for the same damage point</li>
+                  <li>Crowd confirmation strengthens data reliability before action</li>
+                  <li>Automatic assignment connects complaints directly to responsible departments</li>
+                  <li>Priority scoring ensures dangerous locations are addressed first</li>
+                  <li>Live status updates keep citizens continuously informed</li>
+                  <li>Contractor performance tracking ensures timely and quality repairs</li>
+                  <li>System supports city-wide expansion with centralized monitoring</li>
+                </ul>
+              </div>
+
+              <div class="s4-quad">
+                <h3>&#9888;&#65039; Challenges</h3>
+                <ul class="s4-list s4-list--big">
+                  <li>Some photos uploaded by citizens may be unclear</li>
+                  <li>High complaint volume during emergencies or heavy rainfall</li>
+                  <li>Delays in contractor updates may slow closure</li>
+                  <li>GPS mismatch in certain locations may affect precision</li>
+                  <li>Manual intervention may be required for edge cases</li>
+                </ul>
+              </div>
+
+              <div class="s4-quad">
+                <h3>&#9878;&#65039; FEASIBILITY</h3>
+                <ul class="s4-list">
+                  <li>Uses smartphone camera, GPS and web platform for complaint submission</li>
+                  <li>Simple reporting and confirmation flow for citizens</li>
+                  <li>Rule-based logic enables routing, priority calculation and verification</li>
+                  <li>Officer dashboard provides ward-wise and department-wise control</li>
+                  <li>Repair history storage supports long-term planning</li>
+                  <li>Audit logs maintain transparency at every stage</li>
+                  <li>Can be rolled out module-by-module without disruption</li>
+                </ul>
+              </div>
+
+              <div class="s4-quad">
+                <h3>&#128737;&#65039; Mitigation Strategies</h3>
+                <ul class="s4-list s4-list--big">
+                  <li>System checks image quality before accepting complaints</li>
+                  <li>Priority engine manages peak-time complaint overload</li>
+                  <li>Mandatory before-and-after repair uploads ensure accountability</li>
+                  <li>Manual validation enabled where GPS confidence is low</li>
+                  <li>Use human verification only for rare cases and improve the system continuously using reported real-world data.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <footer class="s-footer">
+            <span>SUCHAK &bull; Practical Deployment &amp; Risk Mitigation</span>
+            <span class="s-footer-num">4</span>
+          </footer>
+        </section>
+
+        <!-- ==================== SLIDE 5: IMPACT AND BENEFITS ==================== -->
+        <section class="slide" id="slide-5">
+          <header class="s-header">
+            <div class="team-oval">SUCHAK</div>
+            <h2 class="s-title-main">IMPACT AND BENEFITS</h2>
+            <div class="s-logos">
+              <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+            </div>
+          </header>
+
+          <div class="s-body">
+            <div class="s5-grid">
+              <div>
+                <div class="benefits-tree">
+                  <div class="bt-root">Benefits of the solution</div>
+                  <div class="bt-nodes">
+                    <div class="bt-node" style="background:#FDE68A;">Social</div>
+                    <div class="bt-node" style="background:#FECACA;">Economical</div>
+                    <div class="bt-node" style="background:#DBEAFE;">Educational</div>
+                    <div class="bt-node" style="background:#E2E8F0;">Technological</div>
+                    <div class="bt-node" style="background:#BBF7D0;">Environmental</div>
+                  </div>
+                </div>
+
+                <h3 class="sec-heading" style="font-size:19px;">&#10070; Potential impact on the targeted audience:</h3>
+                <ul class="s5-impact-list">
+                  <li><strong>Improved citizen engagement:</strong> Citizens can easily report issues and track resolution, increasing participation and satisfaction.</li>
+                  <li><strong>Faster issue resolution:</strong> Automated priority assignment, ward mapping, and department routing significantly reduce response time.</li>
+                  <li><strong>Enhanced administrative efficiency:</strong> Municipal officials gain real-time visibility into workloads, SLA compliance, and department performance.</li>
+                  <li><strong>Increased accountability:</strong> GPS-locked complaints, proof-of-repair submissions, and SLA monitoring ensure responsible governance.</li>
+                  <li><strong>Improved urban safety and planning:</strong> Safety heatmaps and analytics help authorities identify high-risk zones and plan preventive actions.</li>
+                </ul>
+              </div>
+
+              <div class="s5-benefits-col">
+                <h3 class="sec-heading" style="font-size:20px; width:fit-content;">&#10070; Benefits of the Solution</h3>
+
+                <div class="s5-cat">
+                  <h4><span style="color:#EA580C;">&#9670;</span> Social:</h4>
+                  <ul>
+                    <li>The system improves citizen trust by providing transparent complaint tracking and real-time status updates.</li>
+                    <li>It encourages active citizen participation in city maintenance and safety reporting.</li>
+                    <li>Public safety is enhanced by quickly addressing hazardous road and drainage conditions.</li>
+                  </ul>
+                </div>
+
+                <div class="s5-cat">
+                  <h4><span style="color:#2563EB;">&#9670;</span> Educational:</h4>
+                  <ul>
+                    <li>The solution increases civic awareness among citizens about municipal processes and responsibilities.</li>
+                    <li>It helps administrators and contractors understand data-driven decision-making through dashboards and analytics.</li>
+                    <li>It also promotes digital literacy by enabling the use of mobile and web-based governance services.</li>
+                  </ul>
+                </div>
+
+                <div class="s5-cat">
+                  <h4><span style="color:#65A30D;">&#9670;</span> Environmental:</h4>
+                  <ul>
+                    <li>Faster identification of road and drainage issues reduces waterlogging and flooding risk.</li>
+                    <li>Heatmaps help authorities detect high-damage zones and plan preventive maintenance.</li>
+                    <li>Timely repairs reduce repeated damage and environmental strain.</li>
+                  </ul>
+                </div>
+
+                <div class="s5-cat">
+                  <h4><span style="color:#7C3AED;">&#9670;</span> Economical:</h4>
+                  <ul>
+                    <li>Early reporting prevents damage escalation, which reduces maintenance costs.</li>
+                    <li>Contractor utilization is optimized, and redundant field inspections are reduced.</li>
+                    <li>Automation of complaint routing and tracking lowers administrative overhead.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="s-footer">
+            <span>SUCHAK &bull; Multi-Dimensional City Impact</span>
+            <span class="s-footer-num">5</span>
+          </footer>
+        </section>
+
+        <!-- ==================== SLIDE 6: RESEARCH AND REFERENCES ==================== -->
+        <section class="slide" id="slide-6">
+          <header class="s-header">
+            <div class="team-oval">Suchak</div>
+            <h2 class="s-title-main">RESEARCH AND REFERENCES</h2>
+            <div class="s-logos">
+              <img src="assets/solapur_mc.png" alt="Solapur Municipal Corporation" />
+              <img src="assets/mit_vpu.png" alt="MIT Vishwaprayag University" />
+            </div>
+          </header>
+
+          <div class="s-body">
+            <div class="s6-grid">
+              <div>
+                <h3 class="sec-heading">&#10070; References</h3>
+                <ul class="ref-list">
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      For information related to roads, rules, acts, annual road reports and campaigns:<br/>
+                      <a class="ref-link" href="https://morth.nic.in" target="_blank" rel="noopener">https://morth.nic.in</a>
+                    </div>
+                  </li>
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      <strong>Open-source JavaScript library</strong> used to create interactive maps on websites:<br/>
+                      <a class="ref-link" href="https://leafletjs.com" target="_blank" rel="noopener">https://leafletjs.com</a>
+                    </div>
+                  </li>
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      <strong>“Smart Road Maintenance System Using IoT &amp; AI”</strong> &mdash; Research paper focused on improving how road infrastructure is monitored and maintained by Internet of Things (IoT) devices and Artificial Intelligence (AI), published in 2022.
+                    </div>
+                  </li>
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      Official site for the <strong>MERN stack</strong>, a popular full-stack web development framework using JavaScript end-to-end:<br/>
+                      <a class="ref-link" href="https://mern.io" target="_blank" rel="noopener">https://mern.io</a>
+                    </div>
+                  </li>
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      Official site for <strong>Socket.IO</strong>, a JavaScript library for building real-time communication features in web applications:<br/>
+                      <a class="ref-link" href="https://socket.io" target="_blank" rel="noopener">https://socket.io</a>
+                    </div>
+                  </li>
+                  <li class="ref-item">
+                    <span>&#9883;</span>
+                    <div>
+                      Demonstrates how ML and IoT can combine to create a cost-effective, intelligent, and transparent road maintenance management system for smart cities:<br/>
+                      <a class="ref-link" href="https://www.researchgate.net/publication/356610461_Smart_Road_Maintenance_A_Machine_Learning_and_IoT_based_Approach" target="_blank" rel="noopener">https://www.researchgate.net/publication/356610461_Smart_Road_Maintenance_A_Machine_Learning_and_IoT_based_Approach</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="sec-heading">&#10070; Comparison with Existing System</h3>
+                <table class="comp-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Proposed Smart City System</th>
+                      <th>Solapur Municipal System</th>
+                      <th>MahaOnline / State Portal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Citizen Mobile App / Web Portal</td><td class="st-ok">&#10004; Available</td><td class="st-warn">&#9888; Limited</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>GPS-Based Complaint Validation</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Photo + Timestamp Evidence</td><td class="st-ok">&#10004; Available</td><td class="st-warn">&#9888; Partial</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Auto Ward &amp; Zone Mapping</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Issue Classification (Type &amp; Severity)</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Department Routing Automation</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>SLA Tracking &amp; Escalation</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Real-Time Citizen Notifications</td><td class="st-ok">&#10004; Available</td><td class="st-warn">&#9888; Limited</td><td class="st-no">&#10006; Not Available</td></tr>
+                    <tr><td>Complaint Transparency Dashboard</td><td class="st-ok">&#10004; Available</td><td class="st-no">&#10006; Not Available</td><td class="st-no">&#10006; Not Available</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <footer class="s-footer">
+            <span>SUCHAK &bull; Literature &amp; System Benchmarking</span>
+            <span class="s-footer-num">6</span>
+          </footer>
+        </section>
+
+      </div>
+    </div>
+
+    <nav class="controls-bar" aria-label="Slide controls">
+      <a class="c-btn" href="../index.html">&larr; All Presentations</a>
+      <button class="c-btn" id="prevBtn" type="button">&larr; Prev</button>
+      <div class="dots" id="dots"></div>
+      <button class="c-btn" id="nextBtn" type="button">Next &rarr;</button>
+      <span class="counter-pill" id="counter">1 / 6</span>
+      <button class="c-btn" id="fsBtn" type="button">Fullscreen (F)</button>
+    </nav>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const viewport = document.getElementById("slideViewport");
+    const wrapper = document.getElementById("stageWrapper");
+    const dotsEl = document.getElementById("dots");
+    const counterEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let idx = 0;
+
+    function scaleStage() {
+      const w = wrapper.clientWidth - (document.body.classList.contains("fullscreen-mode") ? 0 : 32);
+      const h = wrapper.clientHeight - (document.body.classList.contains("fullscreen-mode") ? 0 : 12);
+      const s = Math.min(w / 1280, h / 720);
+      viewport.style.transform = `scale(${Math.max(0.2, s).toFixed(4)})`;
+    }
+
+    function showSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle("active", i === idx));
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot-btn" + (i === 0 ? " active" : "");
+      b.textContent = String(i + 1);
+      b.addEventListener("click", () => showSlide(i));
+      dotsEl.appendChild(b);
+    });
+
+    prevBtn.addEventListener("click", () => showSlide(idx - 1));
+    nextBtn.addEventListener("click", () => showSlide(idx + 1));
+
+    document.getElementById("fsBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      document.body.classList.toggle("fullscreen-mode", Boolean(document.fullscreenElement));
+      scaleStage();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (["ArrowRight", " ", "PageDown"].includes(e.key)) { e.preventDefault(); showSlide(idx + 1); }
+      if (["ArrowLeft", "Backspace", "PageUp"].includes(e.key)) { e.preventDefault(); showSlide(idx - 1); }
+      if (e.key === "Home") showSlide(0);
+      if (e.key === "End") showSlide(slides.length - 1);
+      if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+    });
+
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) showSlide(diff > 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    window.addEventListener("resize", scaleStage);
+    scaleStage();
+    showSlide(0);
+  </script>
+</body>
+</html>
