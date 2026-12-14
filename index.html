@@ -28,10 +28,7 @@
       color: #F8FAFC;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse 68% 54% at 18% 20%, rgba(16, 185, 129, 0.16), transparent 62%),
-        radial-gradient(ellipse 64% 52% at 82% 82%, rgba(79, 70, 229, 0.20), transparent 62%),
-        radial-gradient(circle at 50% 48%, #0E162E 0%, #030612 85%);
+      background: radial-gradient(circle at 50% 48%, #07080D 0%, #020205 56%, #000000 100%);
     }
 
     .app {
@@ -41,13 +38,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px 28px;
+      padding: 20px 20px 22px;
       overflow: hidden;
     }
 
     #starCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
     }
@@ -129,8 +128,8 @@
     .stage {
       position: relative;
       z-index: 5;
-      width: min(1040px, 98vw);
-      height: clamp(460px, 68vh, 590px);
+      width: min(1180px, 98vw);
+      height: clamp(480px, 70vh, 640px);
     }
 
     .orbit-svg {
@@ -138,15 +137,17 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      overflow: visible;
       pointer-events: none;
       z-index: 2;
     }
 
     .orbit-track {
       fill: none;
-      stroke: rgba(186, 230, 253, 0.22);
-      stroke-width: 1.4;
-      stroke-dasharray: 5 6;
+      stroke: rgba(186, 230, 253, 0.19);
+      stroke-width: 1.3;
+      stroke-dasharray: none;
+      shape-rendering: geometricPrecision;
       transition: stroke 0.3s ease, stroke-width 0.3s ease;
     }
 
@@ -173,8 +174,8 @@
       position: absolute;
       transform: translate(-50%, -50%);
       z-index: 12;
-      width: 162px;
-      height: 162px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
@@ -198,25 +199,25 @@
     }
 
     .sun-content {
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .sun-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
     .sun-id {
-      margin-top: 7px;
-      padding: 3px 11px;
+      margin-top: 6px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       background: rgba(67, 20, 7, 0.16);
       color: #3A1506;
@@ -346,7 +347,7 @@
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
-      background: rgba(11, 16, 34, 0.88);
+      background: rgba(8, 10, 14, 0.90);
       color: #F8FAFC;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -377,7 +378,7 @@
       width: min(390px, 90vw);
       border-radius: 20px;
       padding: 24px 26px;
-      background: rgba(11, 16, 30, 0.90);
+      background: rgba(10, 12, 17, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -499,13 +500,13 @@
     }
 
     @media (max-width: 780px) {
-      .stage { height: 530px; }
-      .sun { width: 118px; height: 118px; }
-      .sun-name { font-size: 12px; }
-      .sun-id { font-size: 9.5px; }
-      .planet-visual { width: 70px; height: 70px; }
-      .planet-globe  { width: 66px; height: 66px; }
-      .ring-svg      { width: 110px; height: 56px; }
+      .stage { height: 550px; }
+      .sun { width: 106px; height: 106px; }
+      .sun-name { font-size: 11.5px; }
+      .sun-id { font-size: 9px; }
+      .planet-visual { width: 66px; height: 66px; }
+      .planet-globe  { width: 62px; height: 62px; }
+      .ring-svg      { width: 104px; height: 52px; }
       .dossier {
         left: 50%;
         right: auto;
@@ -756,13 +757,13 @@
 
     function rebuildSystem() {
       const total = PRESENTATIONS.length;
-      const baseSize = total <= 3 ? 92 : Math.max(60, 92 - (total - 3) * 6);
+      const baseSize = total <= 3 ? 84 : Math.max(52, 84 - (total - 3) * 6);
 
       orbits = PRESENTATIONS.map((deck, i) => {
         const palette = PLANET_PALETTES[i % PLANET_PALETTES.length];
         const t = total === 1 ? 0.35 : i / (total - 1);
-        const orbitRatioX = total === 1 ? 0.30 : 0.24 + t * 0.20;
-        const orbitRatioY = total === 1 ? 0.30 : 0.24 + t * 0.17;
+        const orbitRatioX = total === 1 ? 0.32 : 0.20 + t * 0.26;
+        const orbitRatioY = total === 1 ? 0.30 : 0.18 + t * 0.245;
         const speed = 0.22 - t * 0.09;
         const angle = 2.25 + i * ((Math.PI * 2) / Math.max(1, total));
         const size = i % 2 === 1 ? Math.round(baseSize * 0.94) : baseSize;
@@ -810,8 +811,8 @@
       const h = stage.clientHeight || 520;
       const isMobile = w <= 780;
       const cx = w * 0.5;
-      const cy = isMobile ? h * 0.34 : h * 0.47;
-      const ryScale = isMobile ? 0.60 : 1.0;
+      const cy = isMobile ? h * 0.35 : h * 0.48;
+      const ryScale = isMobile ? 0.66 : 1.0;
 
       stageMetrics = { w, h, cx, cy, isMobile, ryScale };
       sun.style.left = cx + "px";
@@ -982,20 +983,206 @@
       updateOrbitHighlights();
     }
 
-    /* Animated Canvas Starfield */
+    /* Animated Canvas Starfield & Breaking (Shooting) Stars */
     const canvas = document.getElementById("starCanvas");
     const ctx = canvas.getContext("2d");
-    const stars = Array.from({ length: 90 }, () => ({
+    const STAR_TINTS = [
+      [255, 255, 255],
+      [255, 255, 255],
+      [219, 234, 254],
+      [254, 243, 199]
+    ];
+    const stars = Array.from({ length: 165 }, (_, idx) => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.6 + Math.random() * 1.4,
+      r: idx < 12 ? (1.25 + Math.random() * 0.7) : (0.45 + Math.random() * 0.95),
+      glint: idx < 10,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.8 + Math.random() * 1.8
+      speed: 0.7 + Math.random() * 2.0,
+      tint: STAR_TINTS[idx % STAR_TINTS.length]
     }));
 
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let shootingStars = [];
+    let shards = [];
+    let nextMeteorDelay = 0.7;
+
+    function spawnShootingStar() {
+      const fromRight = Math.random() < 0.62;
+      const startX = fromRight
+        ? viewW * (0.42 + Math.random() * 0.62)
+        : viewW * (-0.04 + Math.random() * 0.56);
+      const startY = viewH * (-0.04 + Math.random() * 0.42);
+      const speed = 520 + Math.random() * 420;
+      const deg = fromRight
+        ? (138 + Math.random() * 22)
+        : (20 + Math.random() * 22);
+      const rad = (deg * Math.PI) / 180;
+      const willBreak = Math.random() < 0.55;
+
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(rad) * speed,
+        vy: Math.sin(rad) * speed,
+        length: 75 + Math.random() * 85,
+        age: 0,
+        duration: 0.75 + Math.random() * 0.55,
+        willBreak,
+        broken: false,
+        breakAt: 0.40 + Math.random() * 0.25,
+        width: 1.4 + Math.random() * 0.9,
+        warm: Math.random() < 0.28
+      });
+    }
+
+    function updateAndDrawStars(now, dt) {
+      const tSec = now * 0.001;
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      for (const s of stars) {
+        const twinkle = 0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase);
+        const alpha = 0.22 + 0.68 * twinkle;
+        const sx = s.x * viewW;
+        const sy = s.y * viewH;
+        const [r, g, b] = s.tint;
+
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (s.glint && twinkle > 0.62) {
+          const arm = s.r * (2.6 + twinkle * 1.4);
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.42).toFixed(2)})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(sx - arm, sy);
+          ctx.lineTo(sx + arm, sy);
+          ctx.moveTo(sx, sy - arm);
+          ctx.lineTo(sx, sy + arm);
+          ctx.stroke();
+        }
+      }
+
+      /* Spawn & render breaking (shooting) stars */
+      nextMeteorDelay -= dt;
+      if (nextMeteorDelay <= 0 && shootingStars.length < 3) {
+        spawnShootingStar();
+        nextMeteorDelay = 1.6 + Math.random() * 2.6;
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const m = shootingStars[i];
+        m.age += dt;
+        const life = m.age / m.duration;
+        if (life >= 1) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+
+        /* Mid-flight breakup into glowing ember shards */
+        if (m.willBreak && !m.broken && life >= m.breakAt) {
+          m.broken = true;
+          const count = 2 + Math.floor(Math.random() * 3);
+          const baseSpeed = Math.hypot(m.vx, m.vy);
+          const baseAngle = Math.atan2(m.vy, m.vx);
+          for (let k = 0; k < count; k++) {
+            const spread = (Math.random() < 0.5 ? -1 : 1) * (0.14 + Math.random() * 0.28);
+            const fragSpeed = baseSpeed * (0.42 + Math.random() * 0.28);
+            shards.push({
+              x: m.x,
+              y: m.y,
+              vx: Math.cos(baseAngle + spread) * fragSpeed,
+              vy: Math.sin(baseAngle + spread) * fragSpeed,
+              age: 0,
+              duration: 0.34 + Math.random() * 0.28,
+              size: 1.0 + Math.random() * 1.1,
+              warm: m.warm || Math.random() < 0.4
+            });
+          }
+        }
+
+        const speedMag = Math.hypot(m.vx, m.vy) || 1;
+        const dx = (m.vx / speedMag) * m.length * (1 - life * 0.25);
+        const dy = (m.vy / speedMag) * m.length * (1 - life * 0.25);
+        const tailX = m.x - dx;
+        const tailY = m.y - dy;
+
+        const env = Math.sin(Math.min(1, life) * Math.PI);
+        const burstBoost = m.broken && life < m.breakAt + 0.14 ? 1.25 : 1.0;
+        const headAlpha = Math.min(1, env * 0.95 * burstBoost);
+
+        const grad = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+        grad.addColorStop(0.55, m.warm
+          ? `rgba(253, 224, 71, ${(headAlpha * 0.38).toFixed(2)})`
+          : `rgba(186, 230, 253, ${(headAlpha * 0.42).toFixed(2)})`);
+        grad.addColorStop(1, `rgba(255, 255, 255, ${headAlpha.toFixed(2)})`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = m.width;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(m.x, m.y);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${(headAlpha * 0.32).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.width * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${headAlpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.width * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = shards.length - 1; i >= 0; i--) {
+        const sh = shards[i];
+        sh.age += dt;
+        const life = sh.age / sh.duration;
+        if (life >= 1) {
+          shards.splice(i, 1);
+          continue;
+        }
+        sh.vx *= Math.exp(-2.2 * dt);
+        sh.vy *= Math.exp(-2.2 * dt);
+        sh.x += sh.vx * dt;
+        sh.y += sh.vy * dt;
+
+        const alpha = (1 - life) * (1 - life) * 0.92;
+        const tailX = sh.x - sh.vx * 0.045;
+        const tailY = sh.y - sh.vy * 0.045;
+        ctx.strokeStyle = sh.warm
+          ? `rgba(253, 224, 71, ${alpha.toFixed(2)})`
+          : `rgba(224, 242, 254, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = sh.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(sh.x, sh.y);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, sh.size * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       syncStageMetrics();
     }
     window.addEventListener("resize", resizeCanvas);
@@ -1016,15 +1203,7 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const tSec = now * 0.001;
-      for (const s of stars) {
-        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
-        ctx.fillStyle = `rgba(226, 236, 255, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      updateAndDrawStars(now, dt);
 
       const { w, h, cx, cy, isMobile, ryScale } = stageMetrics;
       const angleEase = 1 - Math.exp(-5.4 * dt);
