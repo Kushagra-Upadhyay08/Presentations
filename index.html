@@ -223,7 +223,7 @@
     }
 
     /* ================================================================
-       ORBITING PLANETS (Generated per presentation)
+       ORBITING TOPIC EMBLEMS (Generated per presentation)
        ================================================================ */
     .planet {
       position: absolute;
@@ -239,77 +239,28 @@
 
     .planet-visual {
       position: relative;
-      width: var(--planet-box, 102px);
-      height: var(--planet-box, 102px);
+      width: var(--planet-box, 88px);
+      height: var(--planet-box, 84px);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .planet-globe {
-      position: relative;
-      width: var(--planet-size, 92px);
-      height: var(--planet-size, 92px);
-      border-radius: 50%;
-      overflow: hidden;
-      z-index: 2;
-      background: var(--planet-grad);
-      box-shadow: 0 14px 32px var(--planet-glow);
+      filter: drop-shadow(0 12px 24px var(--planet-glow));
+      animation: emblemBob 3.4s ease-in-out infinite alternate;
       transition: filter 0.25s ease;
     }
 
-    .planet-texture {
-      position: absolute;
-      inset: 0;
-      animation: cloudDrift 20s linear infinite;
+    .planet-visual svg {
+      width: 100%;
+      height: 100%;
     }
 
-    .planet-texture--swirl {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M-10 34 Q25 18 52 38 T115 28' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 74 Q48 56 82 76 T130 66' stroke='%23FFFFFF' stroke-opacity='0.20' stroke-width='12' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='48' r='14' fill='%23FFFFFF' fill-opacity='0.12'/%3E%3C/svg%3E");
-      background-size: 120px 120px;
+    @keyframes emblemBob {
+      from { transform: translateY(-3px); }
+      to   { transform: translateY(3px); }
     }
-
-    .planet-texture--bands {
-      inset: -10%;
-      background: repeating-linear-gradient(
-        -18deg,
-        rgba(255, 255, 255, 0.16) 0,
-        rgba(255, 255, 255, 0.16) 6px,
-        transparent 6px,
-        transparent 16px,
-        rgba(255, 255, 255, 0.08) 16px,
-        rgba(255, 255, 255, 0.08) 22px
-      );
-    }
-
-    @keyframes cloudDrift {
-      from { background-position: 0 0; }
-      to   { background-position: 120px 0; }
-    }
-
-    .planet-lit {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 84% 50%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(4, 8, 18, 0.56) 80%);
-      pointer-events: none;
-    }
-
-    .ring-svg {
-      position: absolute;
-      width: calc(var(--planet-size, 92px) * 1.72);
-      height: calc(var(--planet-size, 92px) * 0.88);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-18deg);
-      pointer-events: none;
-    }
-
-    .ring-back  { z-index: 1; }
-    .ring-front { z-index: 3; }
 
     .planet-tag {
-      margin-top: 8px;
+      margin-top: 4px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -320,7 +271,7 @@
       white-space: nowrap;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      background: rgba(11, 16, 32, 0.78);
+      background: rgba(11, 16, 32, 0.80);
       color: #F8FAFC;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -336,7 +287,9 @@
       color: var(--tag-color);
     }
 
-    .planet:hover .planet-globe { filter: brightness(1.1); }
+    .planet:hover .planet-visual {
+      filter: drop-shadow(0 16px 32px var(--planet-glow)) brightness(1.12);
+    }
     .planet:hover .planet-tag   { transform: translateY(2px); }
     .planet.is-dimmed { opacity: 0.34; filter: blur(0.6px); }
 
@@ -477,9 +430,7 @@
       .sun { width: 118px; height: 118px; }
       .sun-name { font-size: 12px; }
       .sun-id { font-size: 9.5px; }
-      .planet-visual { width: 72px; height: 72px; }
-      .planet-globe { width: 68px; height: 68px; }
-      .ring-svg { width: 112px; height: 56px; }
+      .planet-visual { width: 64px; height: 60px; }
       .dossier {
         left: 50%;
         right: auto;
@@ -558,7 +509,7 @@
         authors: "Team: 25CE127 Kushagra • 25CE101 Moksh • 25CE007 Dev",
         slides: 10,
         href: "ai-in-ce/index.html",
-        hasRing: false
+        iconType: "chip"
       },
       {
         code: "HSUV201",
@@ -569,7 +520,7 @@
         authors: "25CE127 Kushagra Upadhyay • Prof. Mayuri Popat",
         slides: 8,
         href: "psychic-failure/index.html",
-        hasRing: true
+        iconType: "brain"
       },
       {
         code: "BLE",
@@ -580,84 +531,111 @@
         authors: "Team: 25CE099 Megh • 25CE127 Kushagra • 25CE101 Moksh • Prof. Trusha Patel",
         slides: 12,
         href: "ble-attendance/index.html",
-        hasRing: false
+        iconType: "ble"
       },
       {
         code: "SUCHAK",
         category: "Samved Hackathon 2026",
         title: "SUCHAK — Smart Urban Road Reporting",
-        shortTitle: "SUCHAK",
+        shortTitle: "Smart Road Reporting",
         desc: "Centralized GPS-verified citizen road & infrastructure complaint platform with AI severity classification, duplicate filtering, automated SLA routing, heatmaps, and real-time hazard alerts.",
         authors: "25CE127 Kushagra Upadhyay • Team Suchak",
         slides: 6,
         href: "suchak/index.html",
-        hasRing: true
+        iconType: "pin"
       }
     ];
 
-    /* Distinct planet palettes cycled automatically across orbits */
+    /* Distinct accent palettes cycled automatically across orbits */
     const PLANET_PALETTES = [
       {
         accent: "#256D62",
-        soft: "rgba(52, 211, 153, 0.20)",
+        main: "#34D399",
+        deep: "#134E4A",
+        bright: "#A7F3D0",
+        soft: "rgba(52, 211, 153, 0.22)",
         text: "#6EE7B7",
-        orbitStroke: "rgba(94, 234, 212, 0.72)",
-        grad: "radial-gradient(circle at 35% 35%, #34D399 0%, #1F6E61 55%, #0D302B 100%)",
-        glow: "rgba(16, 185, 129, 0.36)",
-        ringColor: "rgba(167, 243, 208, 0.72)",
-        texture: "swirl"
+        orbitStroke: "rgba(94, 234, 212, 0.75)",
+        glow: "rgba(16, 185, 129, 0.45)"
       },
       {
         accent: "#3D4CD6",
+        main: "#818CF8",
+        deep: "#1E1B4B",
+        bright: "#E0E7FF",
         soft: "rgba(129, 140, 248, 0.24)",
         text: "#C7D2FE",
-        orbitStroke: "rgba(165, 180, 252, 0.78)",
-        grad: "linear-gradient(155deg, #818CF8 0%, #3D4CD6 52%, #1E1B5E 100%)",
-        glow: "rgba(61, 76, 214, 0.42)",
-        ringColor: "rgba(224, 231, 255, 0.85)",
-        texture: "bands"
+        orbitStroke: "rgba(165, 180, 252, 0.80)",
+        glow: "rgba(99, 102, 241, 0.48)"
       },
       {
         accent: "#0284C7",
+        main: "#38BDF8",
+        deep: "#0C4A6E",
+        bright: "#BAE6FD",
         soft: "rgba(56, 189, 248, 0.22)",
         text: "#7DD3FC",
-        orbitStroke: "rgba(125, 211, 252, 0.76)",
-        grad: "radial-gradient(circle at 35% 35%, #67E8F9 0%, #0284C7 55%, #0C2D57 100%)",
-        glow: "rgba(14, 165, 233, 0.38)",
-        ringColor: "rgba(186, 230, 253, 0.80)",
-        texture: "swirl"
+        orbitStroke: "rgba(125, 211, 252, 0.78)",
+        glow: "rgba(14, 165, 233, 0.45)"
       },
       {
         accent: "#C25932",
+        main: "#FB923C",
+        deep: "#7C2D12",
+        bright: "#FED7AA",
         soft: "rgba(251, 146, 60, 0.22)",
         text: "#FDBA74",
-        orbitStroke: "rgba(253, 186, 116, 0.76)",
-        grad: "radial-gradient(circle at 35% 35%, #FDBA74 0%, #C25932 55%, #5C2210 100%)",
-        glow: "rgba(234, 88, 12, 0.36)",
-        ringColor: "rgba(254, 215, 170, 0.78)",
-        texture: "bands"
+        orbitStroke: "rgba(253, 186, 116, 0.78)",
+        glow: "rgba(234, 88, 12, 0.45)"
       },
       {
         accent: "#9333EA",
+        main: "#F472B6",
+        deep: "#3B0764",
+        bright: "#FBCFE8",
         soft: "rgba(244, 114, 182, 0.22)",
         text: "#F9A8D4",
-        orbitStroke: "rgba(244, 114, 182, 0.76)",
-        grad: "radial-gradient(circle at 35% 35%, #F472B6 0%, #9333EA 56%, #3B0764 100%)",
-        glow: "rgba(168, 85, 247, 0.38)",
-        ringColor: "rgba(251, 207, 232, 0.78)",
-        texture: "swirl"
+        orbitStroke: "rgba(244, 114, 182, 0.78)",
+        glow: "rgba(168, 85, 247, 0.45)"
       },
       {
         accent: "#CA8A04",
+        main: "#FACC15",
+        deep: "#523504",
+        bright: "#FEF08A",
         soft: "rgba(250, 204, 21, 0.22)",
         text: "#FDE047",
-        orbitStroke: "rgba(253, 224, 71, 0.76)",
-        grad: "linear-gradient(155deg, #FEF08A 0%, #CA8A04 54%, #523504 100%)",
-        glow: "rgba(234, 179, 8, 0.35)",
-        ringColor: "rgba(254, 240, 138, 0.80)",
-        texture: "bands"
+        orbitStroke: "rgba(253, 224, 71, 0.78)",
+        glow: "rgba(234, 179, 8, 0.42)"
       }
     ];
+
+    function inferIconType(deck, i) {
+      if (deck.iconType) return deck.iconType;
+      const text = `${deck.code || ""} ${deck.title || ""} ${deck.href || ""}`.toLowerCase();
+      if (/ai|vlsi|chip|cpu|compil|hardware/.test(text)) return "chip";
+      if (/psych|brain|mind|cognit/.test(text)) return "brain";
+      if (/ble|bluetooth|iot|signal|beacon/.test(text)) return "ble";
+      if (/suchak|road|map|gps|geo|loc/.test(text)) return "pin";
+      if (/code|git|dev|web|os|linux/.test(text)) return "code";
+      if (/space|rocket|launch/.test(text)) return "rocket";
+      const fallbacks = ["deck", "code", "rocket", "globe"];
+      return fallbacks[i % fallbacks.length];
+    }
+
+    function renderTopicIcon(iconType, pal) {
+      const glyphs = {
+        chip: `<rect x="23" y="21" width="30" height="30" rx="5" fill="${pal.main}" stroke="#FFF" stroke-width="2"/><rect x="30" y="28" width="16" height="16" rx="2" fill="${pal.deep}"/><path d="M29 14V21M38 14V21M47 14V21M29 51V58M38 51V58M47 51V58M16 29H23M16 38H23M16 47H23M53 29H60M53 38H60M53 47H60" stroke="${pal.bright}" stroke-width="2" stroke-linecap="round"/>`,
+        brain: `<path d="M26 46 C18 46 16 34 23 29 C21 20 31 15 38 20 C45 15 55 20 53 29 C60 34 58 46 50 46 Z" fill="${pal.main}" stroke="#FFF" stroke-width="2"/><path d="M38 21 V46 M28 32 Q33 27 38 32 M38 35 Q43 30 48 35" stroke="${pal.bright}" stroke-width="2" stroke-linecap="round"/>`,
+        ble: `<circle cx="38" cy="36" r="24" fill="${pal.deep}" stroke="${pal.main}" stroke-width="2"/><path d="M32 28 L44 40 L38 46 V26 L44 32 L32 44" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+        pin: `<path d="M38 12 C27 12 20 20 20 30 C20 43 38 58 38 58 C38 58 56 43 56 30 C56 20 49 12 38 12 Z" fill="${pal.main}" stroke="#FFF" stroke-width="2"/><circle cx="38" cy="30" r="7" fill="${pal.deep}" stroke="${pal.bright}" stroke-width="1.8"/>`,
+        code: `<rect x="13" y="16" width="50" height="40" rx="8" fill="${pal.deep}" stroke="${pal.main}" stroke-width="2"/><path d="M28 30 L21 36 L28 42 M48 30 L55 36 L48 42 M41 27 L35 45" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+        deck: `<rect x="14" y="18" width="48" height="36" rx="5" fill="#FCFBF8" stroke="${pal.main}" stroke-width="2"/><rect x="14" y="18" width="48" height="7" rx="2" fill="${pal.main}"/><rect x="20" y="30" width="22" height="4" rx="2" fill="#1E293B"/><rect x="20" y="38" width="34" height="3" rx="1.5" fill="#94A3B8"/>`,
+        rocket: `<path d="M38 12 C48 22 48 40 45 50 H31 C28 40 28 22 38 12 Z" fill="${pal.main}" stroke="#FFF" stroke-width="1.8"/><polygon points="31,42 22,52 31,50" fill="${pal.deep}" stroke="${pal.bright}" stroke-width="1.4"/><polygon points="45,42 54,52 45,50" fill="${pal.deep}" stroke="${pal.bright}" stroke-width="1.4"/><circle cx="38" cy="30" r="4.5" fill="${pal.deep}" stroke="${pal.bright}" stroke-width="1.5"/>`,
+        globe: `<circle cx="38" cy="36" r="22" fill="${pal.deep}" stroke="${pal.main}" stroke-width="2"/><ellipse cx="38" cy="36" rx="11" ry="22" stroke="${pal.bright}" stroke-width="1.5"/><line x1="16" y1="36" x2="60" y2="36" stroke="${pal.bright}" stroke-width="1.5"/>`
+      };
+      return `<svg viewBox="0 0 76 72" fill="none">${glyphs[iconType] || glyphs.deck}</svg>`;
+    }
 
     const stage        = document.getElementById("stage");
     const svg          = document.getElementById("orbitSvg");
@@ -674,11 +652,10 @@
     /* Assign each presentation its own distinct orbit & speed */
     let orbits = [];
     let planetEls = [];
-    let litEls = [];
 
     function rebuildSystem() {
       const total = PRESENTATIONS.length;
-      const baseSize = total <= 3 ? 92 : Math.max(58, 92 - (total - 3) * 8);
+      const baseSize = total <= 3 ? 88 : Math.max(60, 88 - (total - 3) * 6);
 
       orbits = PRESENTATIONS.map((deck, i) => {
         const palette = PLANET_PALETTES[i % PLANET_PALETTES.length];
@@ -687,17 +664,17 @@
         const orbitRatioY = total === 1 ? 0.30 : 0.24 + t * 0.17;
         const speed = 0.22 - t * 0.09;
         const angle = 2.25 + i * ((Math.PI * 2) / Math.max(1, total));
-        const size = i % 2 === 1 ? Math.round(baseSize * 0.92) : baseSize;
 
         return {
           ...deck,
+          iconType: inferIconType(deck, i),
           index: i,
           palette,
           orbitRatioX,
           orbitRatioY,
           speed,
           angle,
-          size
+          size: baseSize
         };
       });
 
@@ -744,41 +721,23 @@
       pillNav.appendChild(pauseBtn);
     }
 
-    /* Build Planet DOM Elements */
+    /* Build Orbiting Topic Icon Elements */
     function buildPlanets() {
       planetsLayer.innerHTML = "";
       planetEls = [];
-      litEls = [];
       const total = orbits.length;
 
       orbits.forEach((p) => {
         const el = document.createElement("div");
         el.className = "planet";
-        el.style.setProperty("--planet-size", `${p.size}px`);
-        el.style.setProperty("--planet-box", `${p.size + 8}px`);
-        el.style.setProperty("--planet-grad", p.palette.grad);
+        el.style.setProperty("--planet-box", `${p.size}px`);
         el.style.setProperty("--planet-glow", p.palette.glow);
         el.style.setProperty("--tag-soft", p.palette.soft);
         el.style.setProperty("--tag-color", p.palette.text);
 
-        const ringBack = p.hasRing ? `
-          <svg class="ring-svg ring-back" viewBox="0 0 158 80" fill="none">
-            <path d="M 10 40 A 69 20 0 0 1 148 40" stroke="${p.palette.ringColor}" stroke-width="5" stroke-linecap="round"/>
-          </svg>` : "";
-
-        const ringFront = p.hasRing ? `
-          <svg class="ring-svg ring-front" viewBox="0 0 158 80" fill="none">
-            <path d="M 10 40 A 69 20 0 0 0 148 40" stroke="${p.palette.ringColor}" stroke-width="5" stroke-linecap="round"/>
-          </svg>` : "";
-
         el.innerHTML = `
-          <div class="planet-visual">
-            ${ringBack}
-            <div class="planet-globe">
-              <div class="planet-texture planet-texture--${p.palette.texture}"></div>
-              <div class="planet-lit"></div>
-            </div>
-            ${ringFront}
+          <div class="planet-visual" style="animation-delay:${(p.index * -0.7).toFixed(1)}s">
+            ${renderTopicIcon(p.iconType, p.palette)}
           </div>
           <div class="planet-tag">
             <code>${p.code}</code>
@@ -795,7 +754,6 @@
 
         planetsLayer.appendChild(el);
         planetEls.push(el);
-        litEls.push(el.querySelector(".planet-lit"));
       });
 
       const noun = total === 1 ? "Presentation" : "Presentations";
@@ -909,10 +867,6 @@
         const x = cx + rx * Math.cos(p.angle);
         const y = cy + ry * Math.sin(p.angle);
         coords[i] = { x, y };
-
-        /* Dynamic Sun-facing lighting */
-        const litDeg = Math.atan2(cy - y, cx - x) * (180 / Math.PI);
-        litEls[i].style.transform = `rotate(${litDeg.toFixed(1)}deg)`;
 
         const sinA = Math.sin(p.angle);
         let scale = 0.84 + 0.26 * ((sinA + 1) / 2);
