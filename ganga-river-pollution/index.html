@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study on Ganga River Pollution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0B101B;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .deck-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 8px;
+      position: relative;
+    }
+
+    body.fullscreen-mode .stage {
+      padding: 0;
+    }
+
+    body.fullscreen-mode .controls-bar {
+      display: none;
+    }
+
+    .slide-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-img {
+      display: none;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      background: #FFFFFF;
+    }
+
+    body.fullscreen-mode .slide-img {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .slide-img.active {
+      display: block;
+    }
+
+    .controls-bar {
+      min-height: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 16px 10px;
+      flex-wrap: wrap;
+    }
+
+    .c-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F5F9;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .c-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .c-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: #0284C7;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    .counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #94A3B8;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .stage { padding: 8px 8px 4px; }
+      .controls-bar { padding: 6px 10px 10px; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <main class="stage" id="stage">
+      <div class="slide-frame">
+        <img class="slide-img active" src="slides/slide-1.png" alt="Case Study on Ganga River Pollution" loading="eager" />
+        <img class="slide-img" src="slides/slide-2.png" alt="Table of Contents" loading="eager" />
+        <img class="slide-img" src="slides/slide-3.png" alt="Introduction to the Ganga River" loading="eager" />
+        <img class="slide-img" src="slides/slide-4.png" alt="Ganga River Basin and Geography" loading="eager" />
+        <img class="slide-img" src="slides/slide-5.png" alt="Importance and Dependence on Ganga" loading="eager" />
+        <img class="slide-img" src="slides/slide-6.png" alt="Key Causes of Ganga River Pollution" loading="eager" />
+        <img class="slide-img" src="slides/slide-7.png" alt="Major Pollutants Identified in Ganga" loading="eager" />
+        <img class="slide-img" src="slides/slide-8.png" alt="Pollution Trends: Biological Oxygen Demand (BOD)" loading="eager" />
+        <img class="slide-img" src="slides/slide-9.png" alt="Historical Government Initiatives for Ganga Clean-up" loading="eager" />
+        <img class="slide-img" src="slides/slide-10.png" alt="Namami Gange Programme (Launched 2014)" loading="eager" />
+        <img class="slide-img" src="slides/slide-11.png" alt="Ganga Rejuvenation: 2024 Financial and Project Status" loading="eager" />
+        <img class="slide-img" src="slides/slide-12.png" alt="Financial Outlay and Project Milestones" loading="eager" />
+        <img class="slide-img" src="slides/slide-13.png" alt="Environmental Indicators and Challenges" loading="eager" />
+        <img class="slide-img" src="slides/slide-14.png" alt="Towards a Sustainable Ganga: A Call to Action" loading="eager" />
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="Slide controls">
+      <a class="c-btn" href="../index.html">&larr; All Presentations</a>
+      <button class="c-btn" id="prevBtn" type="button">&larr; Prev</button>
+      <div class="dots" id="dots"></div>
+      <button class="c-btn" id="nextBtn" type="button">Next &rarr;</button>
+      <span class="counter" id="counter">1 / 14</span>
+      <button class="c-btn" id="fsBtn" type="button">Fullscreen (F)</button>
+    </nav>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide-img"));
+    const dotsEl = document.getElementById("dots");
+    const counterEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let idx = 0;
+
+    function showSlide(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle("active", i === idx));
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot-btn" + (i === 0 ? " active" : "");
+      b.textContent = String(i + 1);
+      b.addEventListener("click", () => showSlide(i));
+      dotsEl.appendChild(b);
+    });
+
+    prevBtn.addEventListener("click", () => showSlide(idx - 1));
+    nextBtn.addEventListener("click", () => showSlide(idx + 1));
+
+    document.getElementById("stage").addEventListener("click", (e) => {
+      const w = window.innerWidth;
+      if (e.clientX > w * 0.55) showSlide(idx + 1);
+      else if (e.clientX < w * 0.45) showSlide(idx - 1);
+    });
+
+    document.getElementById("fsBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      document.body.classList.toggle("fullscreen-mode", Boolean(document.fullscreenElement));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); showSlide(idx + 1); }
+      if (["ArrowLeft", "Backspace", "PageUp"].includes(e.key)) { e.preventDefault(); showSlide(idx - 1); }
+      if (e.key === "Home") showSlide(0);
+      if (e.key === "End") showSlide(slides.length - 1);
+      if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+    });
+
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) showSlide(diff > 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

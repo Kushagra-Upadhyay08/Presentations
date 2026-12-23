@@ -623,6 +623,18 @@
         href: "suchak/index.html",
         iconType: "pin",
         hasRing: true
+      },
+      {
+        code: "GANGA",
+        category: "Case Study • Environmental",
+        title: "Case Study on Ganga River Pollution",
+        shortTitle: "Ganga River Pollution",
+        desc: "A comprehensive case study on the Ganga River basin, ecological importance, pollution causes and BOD trends, historical cleanup initiatives, Namami Gange progress, and sustainable solutions.",
+        authors: "Team: 25CE127 • 25CE099 • 25CE131 • 25CE101 • Submitted to: Akshay Sir",
+        slides: 14,
+        href: "ganga-river-pollution/index.html",
+        iconType: "water",
+        hasRing: false
       }
     ];
 
@@ -697,6 +709,7 @@
       if (/psych|brain|mind|cognit/.test(text)) return "brain";
       if (/ble|bluetooth|iot|signal|beacon/.test(text)) return "ble";
       if (/suchak|road|map|gps|geo|loc/.test(text)) return "pin";
+      if (/ganga|river|water|aqua|hydro|pollut|eco|env/.test(text)) return "water";
       if (/code|git|dev|web|os|linux/.test(text)) return "code";
       if (/space|rocket|launch/.test(text)) return "rocket";
       const fallbacks = ["deck", "code", "rocket", "globe"];
@@ -717,6 +730,9 @@
         pin: `
           <path d="M24 9C17.5 9 13 13.8 13 20C13 28.5 24 38.5 24 38.5C24 38.5 35 28.5 35 20C35 13.8 30.5 9 24 9Z" stroke="#FFF" stroke-width="2.2" fill="rgba(255,255,255,0.18)"/>
           <circle cx="24" cy="20" r="4.2" fill="#FFF"/>`,
+        water: `
+          <path d="M24 10C24 10 13 21.5 13 29C13 35.075 17.925 40 24 40C30.075 40 35 35.075 35 29C35 21.5 24 10 24 10Z" stroke="#FFF" stroke-width="2.2" fill="rgba(255,255,255,0.16)" stroke-linejoin="round"/>
+          <path d="M18.5 30C20 28 22 28 24 30C26 32 28 32 29.5 30" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>`,
         code: `
           <path d="M18 17L10 24L18 31M30 17L38 24L30 31M27 14L21 34" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
         deck: `
